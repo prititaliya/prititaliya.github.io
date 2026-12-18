@@ -167,14 +167,15 @@
             <p class="chron-role">Software Developer Co-op · OutRun Autonomous Tractor Platform</p>
 
             <ul class="chron-points">
-              <li>Built a graph-based AI diagnostic agent using the Strands Agents SDK (TypeScript harness + Python graph workflow with OR-branching) on Amazon Bedrock. It pairs diagnostic APIs with version-matched source code across repos to find why a tractor faulted and how severe it is.</li>
-              <li>Set up an isolated AWS setup around the agent using Bedrock AgentCore, a dedicated API Gateway, read-only Lambda endpoints, and a read-only proxy pointing at a read replica so diagnostic traffic stays completely off the primary database.</li>
-              <li>Used Bedrock AgentCore Observability (OpenTelemetry) to find where tokens were piling up, then added caching and older-message summarization. That dropped diagnostic cost from $50-$80 down to $0.50-$0.80 per event (~99% cheaper in tests).</li>
-              <li>Built a live TypeScript fleet dashboard so support staff can watch active autonomous tractors, inspect faults, and trigger remote controls from one place.</li>
+              <li>Built a graph-based AI diagnostic agent with the Strands Agents SDK (TypeScript harness and Python workflow) on Amazon Bedrock to trace the root cause and severity of OutRun autonomous tractor faults.</li>
+              <li>Matched source code across repositories to the exact software version running on each tractor so the agent inspected the same code that was active when a fault happened.</li>
+              <li>Isolated diagnostic traffic from the primary database using Bedrock AgentCore, a dedicated API Gateway, read-only Lambda endpoints, and a database proxy pointed at a read replica.</li>
+              <li>Traced high token usage with AgentCore Observability (OpenTelemetry), then added caching and shorter summarized conversation histories to cut cost per diagnostic run from $50-$80 down to $0.50-$0.80 (~99% cheaper in tests).</li>
+              <li>Built a live TypeScript fleet dashboard so support staff can check active tractor status, investigate faults, and use remote controls from one screen.</li>
             </ul>
 
             <div class="chron-tools">
-              Strands Agents SDK · Amazon Bedrock AgentCore · OpenTelemetry · TypeScript · Python · AWS Lambda · API Gateway
+              Strands Agents SDK · Amazon Bedrock AgentCore · AgentCore Observability · OpenTelemetry · TypeScript · Python · AWS Lambda · API Gateway · Read Replicas
             </div>
           </div>
 
@@ -336,15 +337,19 @@
         </li>
         <li>
           <span class="index-label">AI &amp; Agents</span>
-          <span class="index-values">Strands Agents SDK, Amazon Bedrock AgentCore, LangGraph, OpenAI (GPT-4.1), RAG, Vector Databases, Vapi AI, Deepgram, Speechmatics</span>
+          <span class="index-values">Strands Agents SDK, Amazon Bedrock AgentCore, AgentCore Observability, LangGraph, RAG, Vector Databases, LLM APIs (Amazon Bedrock, Anthropic, OpenAI, Gemini), Vapi, Deepgram, Speechmatics</span>
         </li>
         <li>
-          <span class="index-label">Cloud &amp; Data</span>
-          <span class="index-values">AWS (Lambda, S3, API Gateway, IAM, Secrets Manager), OpenTelemetry, GCP BigQuery, PostgreSQL, MySQL, HSQLDB, Pandas, Looker Studio, Docker, GitHub Actions</span>
+          <span class="index-label">Backend &amp; Web</span>
+          <span class="index-values">FastAPI, .NET, Node.js, React, Vue.js, WebSockets, WebRTC, LiveKit, REST APIs, GitHub Webhooks, Android</span>
         </li>
         <li>
-          <span class="index-label">Web, Mobile &amp; Tools</span>
-          <span class="index-values">FastAPI, .NET, Node.js, Vue.js, React, WebSockets, WebRTC, LiveKit, Android, REST APIs, Git</span>
+          <span class="index-label">Cloud &amp; Reliability</span>
+          <span class="index-values">AWS (Lambda, S3, API Gateway, IAM, Secrets Manager), Multipart Uploads, Read Replicas, Caching, OpenTelemetry, Google Cloud, Docker</span>
+        </li>
+        <li>
+          <span class="index-label">Data &amp; Testing</span>
+          <span class="index-values">BigQuery, PostgreSQL, MySQL, HSQLDB, ETL Pipelines, Data Modelling, Pandas, NumPy, Looker Studio, Git, GitHub Actions, Unit / Integration / Acceptance Testing, Code Coverage</span>
         </li>
       </ul>
 

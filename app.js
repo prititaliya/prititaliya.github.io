@@ -67,8 +67,8 @@
         },
         {
           label: 'Speaker Names',
-          spec: 'OpenAI',
-          detail: 'OpenAI scans conversational cues and introductions to replace generic speaker IDs with actual participant names.'
+          spec: 'LLM Extraction',
+          detail: 'Uses an LLM to scan conversational cues and introductions so generic speaker IDs turn into actual participant names.'
         },
         {
           label: 'Live UI',
@@ -77,10 +77,10 @@
         }
       ],
       outcomes: [
-        'Separates speakers live with Speechmatics and resolves participant names using OpenAI.',
+        'Separates speakers live with Speechmatics and extracts participant names automatically during the call.',
         'Streams labeled transcript updates to a React interface over FastAPI WebSockets with no manual refresh.'
       ],
-      stack: 'Python · WebRTC · LiveKit · FastAPI · WebSockets · React · Speechmatics · OpenAI',
+      stack: 'Python · WebRTC · LiveKit · FastAPI · WebSockets · React · Speechmatics · LLMs',
       repoUrl: 'https://github.com/prititaliya/LiveTalk-Backend',
       repoLabel: 'LiveTalk-Backend',
       extraRepoUrl: 'https://github.com/prititaliya/LiveTalk-Fronend',
@@ -112,15 +112,15 @@
         },
         {
           label: 'Order State',
-          spec: 'LangGraph + GPT-4.1',
-          detail: 'LangGraph with GPT-4.1 tracks conversation state, handles follow-up questions, and outputs clean JSON for order capture.'
+          spec: 'LangGraph + LLMs',
+          detail: 'LangGraph tracks conversation state, handles follow-up questions, and outputs clean JSON for order capture.'
         }
       ],
       outcomes: [
-        'Pairs Vapi AI, Deepgram, and LangGraph so callers can ask about the menu and place orders by phone.',
+        'Pairs Vapi, Deepgram, and LangGraph so callers can ask about the menu and place orders by phone.',
         'Backs dish recommendations with vector database lookup through FastAPI instead of hardcoded prompts.'
       ],
-      stack: 'Python · FastAPI · LangGraph · GPT-4.1 · Vapi AI · Deepgram · Vector DB · RAG',
+      stack: 'Python · FastAPI · LangGraph · LLMs · Vapi · Deepgram · Vector DB · RAG',
       repoUrl: 'https://github.com/prititaliya/livekit-voice-agent',
       repoLabel: 'Voice Agent Repo'
     },
