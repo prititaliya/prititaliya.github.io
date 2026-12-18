@@ -5,186 +5,147 @@
   const RESUME_URL = './assets/Prit_Italiya_Resume.pdf';
 
   /* ========================================================================
-     Bespoke Inline SVG Architecture Visuals for Flagship Projects
+     Bespoke Inline SVG Architecture Visuals for the 4 Resume Projects
      ======================================================================== */
   const VISUALS = {
-    macbookGguf: `
-      <svg viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="6" y="10" width="308" height="110" rx="10" fill="rgba(52,211,153,0.04)" stroke="rgba(52,211,153,0.22)"/>
-        <text x="18" y="29" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">LLM_ARCH_LLAMA · 0 GRADIENT STEPS · GGUF v3</text>
+    codeReviewer: `
+      <svg viewBox="0 0 360 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="6" y="10" width="348" height="110" rx="10" fill="rgba(52,211,153,0.04)" stroke="rgba(52,211,153,0.22)"/>
+        <text x="18" y="29" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">GITHUB WEBHOOK · LANGGRAPH · AWS LAMBDA (&lt;15M SLA)</text>
         <g font-family="JetBrains Mono, monospace" font-size="8">
-          <rect x="18" y="42" width="58" height="36" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
-          <text x="27" y="58" fill="#f4f6fa">L0 RoPE</text>
-          <text x="27" y="69" fill="#7f8aa3">Recency</text>
+          <rect x="18" y="45" width="66" height="38" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
+          <text x="27" y="61" fill="#f4f6fa">PR Event</text>
+          <text x="27" y="73" fill="#7f8aa3">Webhook</text>
 
-          <path d="M78 60 H92" stroke="#34d399" stroke-width="1.3"/>
-          <rect x="94" y="42" width="62" height="36" rx="6" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.35)"/>
-          <text x="103" y="58" fill="#38bdf8">L1 13-Head</text>
-          <text x="103" y="69" fill="#7f8aa3">Factored</text>
+          <path d="M86 64 H102" stroke="#34d399" stroke-width="1.3"/>
+          <rect x="104" y="38" width="114" height="52" rx="6" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.35)"/>
+          <text x="114" y="53" fill="#38bdf8">Parallel Agents</text>
+          <text x="114" y="66" fill="#b4bdd0">· Security · Perf</text>
+          <text x="114" y="78" fill="#b4bdd0">· Downstream Deps</text>
 
-          <path d="M158 60 H172" stroke="#38bdf8" stroke-width="1.3"/>
-          <rect x="174" y="42" width="60" height="36" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
-          <text x="182" y="58" fill="#f4f6fa">L2 SwiGLU</text>
-          <text x="182" y="69" fill="#7f8aa3">80 Rules</text>
-
-          <path d="M236 60 H250" stroke="#34d399" stroke-width="1.3"/>
-          <rect x="252" y="42" width="50" height="36" rx="6" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.45)"/>
-          <text x="260" y="58" fill="#34d399">L3 JSON</text>
-          <text x="260" y="69" fill="#b4bdd0">Ollama</text>
+          <path d="M220 64 H236" stroke="#38bdf8" stroke-width="1.3"/>
+          <rect x="238" y="45" width="102" height="38" rx="6" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.45)"/>
+          <text x="247" y="61" fill="#34d399">PR Comment +</text>
+          <text x="247" y="73" fill="#f4f6fa">Auto-Fix PR</text>
         </g>
-        <text x="18" y="103" fill="#7f8aa3" font-family="JetBrains Mono, monospace" font-size="8">68.8M params (281K nonzero) · 69.9 MB Q8_0 · 378 macOS actions</text>
+        <text x="18" y="106" fill="#7f8aa3" font-family="JetBrains Mono, monospace" font-size="8">Python · LangGraph · AWS Lambda · S3 · IAM · Secrets Manager</text>
       </svg>
     `,
-    orderblock: `
-      <svg viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="6" y="10" width="308" height="110" rx="10" fill="rgba(56,189,248,0.04)" stroke="rgba(56,189,248,0.22)"/>
-        <text x="18" y="28" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">NYSE · NASDAQ · TSX · 5M ORDER BLOCK TERMINAL</text>
-        <!-- Order block liquidity zone -->
-        <rect x="20" y="68" width="280" height="16" rx="3" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.35)" stroke-dasharray="3 2"/>
-        <text x="234" y="79" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="7.5">OB ENTRY Z</text>
-        <!-- Candlesticks -->
-        <g stroke-width="1.5">
-          <line x1="36" y1="54" x2="36" y2="88" stroke="#f87171"/><rect x="32" y="60" width="8" height="18" rx="1.5" fill="#f87171"/>
-          <line x1="58" y1="62" x2="58" y2="95" stroke="#f87171"/><rect x="54" y="68" width="8" height="16" rx="1.5" fill="#f87171"/>
-          <line x1="80" y1="64" x2="80" y2="92" stroke="#34d399"/><rect x="76" y="70" width="8" height="14" rx="1.5" fill="#34d399"/>
-          <line x1="102" y1="52" x2="102" y2="80" stroke="#34d399"/><rect x="98" y="56" width="8" height="18" rx="1.5" fill="#34d399"/>
-          <line x1="124" y1="45" x2="124" y2="74" stroke="#34d399"/><rect x="120" y="48" width="8" height="16" rx="1.5" fill="#34d399"/>
-          <line x1="146" y1="50" x2="146" y2="76" stroke="#f87171"/><rect x="142" y="54" width="8" height="15" rx="1.5" fill="#f87171"/>
-          <line x1="168" y1="46" x2="168" y2="78" stroke="#34d399"/><rect x="164" y="52" width="8" height="20" rx="1.5" fill="#34d399"/>
-          <line x1="190" y1="36" x2="190" y2="62" stroke="#34d399"/><rect x="186" y="40" width="8" height="16" rx="1.5" fill="#34d399"/>
-          <line x1="212" y1="34" x2="212" y2="56" stroke="#34d399"/><rect x="208" y="38" width="8" height="12" rx="1.5" fill="#34d399"/>
+    meetingNotetaker: `
+      <svg viewBox="0 0 360 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="6" y="10" width="348" height="110" rx="10" fill="rgba(56,189,248,0.04)" stroke="rgba(56,189,248,0.22)"/>
+        <text x="18" y="29" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">LIVEKIT WEBRTC · SPEECHMATICS · FASTAPI WEBSOCKETS</text>
+        <g font-family="JetBrains Mono, monospace" font-size="8">
+          <rect x="18" y="45" width="76" height="38" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
+          <text x="26" y="61" fill="#f4f6fa">Live Audio</text>
+          <text x="26" y="73" fill="#7f8aa3">WebRTC</text>
+
+          <path d="M96 64 H110" stroke="#38bdf8" stroke-width="1.3"/>
+          <rect x="112" y="41" width="110" height="46" rx="6" fill="rgba(52,211,153,0.08)" stroke="rgba(52,211,153,0.35)"/>
+          <text x="121" y="56" fill="#34d399">Speechmatics</text>
+          <text x="121" y="68" fill="#b4bdd0">+ OpenAI Names</text>
+          <text x="121" y="79" fill="#7f8aa3">Diarization</text>
+
+          <path d="M224 64 H238" stroke="#34d399" stroke-width="1.3"/>
+          <rect x="240" y="45" width="100" height="38" rx="6" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.45)"/>
+          <text x="249" y="61" fill="#38bdf8">React Live UI</text>
+          <text x="249" y="73" fill="#f4f6fa">WS Stream</text>
         </g>
-        <!-- VWAP curve -->
-        <path d="M24 84 C 70 80, 120 64, 170 58 S 250 42, 294 38" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4 3"/>
-        <text x="18" y="106" fill="#7f8aa3" font-family="JetBrains Mono, monospace" font-size="8">~187 tickers · LangGraph Co-Pilot · Replay Studio · iOS Capacitor</text>
+        <text x="18" y="106" fill="#7f8aa3" font-family="JetBrains Mono, monospace" font-size="8">Real-time labeled speaker transcripts streamed as participants speak</text>
       </svg>
     `,
-    chromeAgent: `
-      <svg viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="6" y="10" width="308" height="110" rx="10" fill="rgba(251,191,36,0.04)" stroke="rgba(251,191,36,0.22)"/>
-        <text x="18" y="28" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">CHROME MV3 SIDE PANEL · LIVE VOICE + VISION AGENT</text>
-        <!-- Browser frame -->
-        <rect x="18" y="38" width="164" height="54" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)"/>
-        <circle cx="28" cy="46" r="2.2" fill="#f87171"/><circle cx="36" cy="46" r="2.2" fill="#fbbf24"/><circle cx="44" cy="46" r="2.2" fill="#34d399"/>
-        <rect x="26" y="55" width="90" height="8" rx="3" fill="rgba(255,255,255,0.08)"/>
-        <rect x="26" y="68" width="144" height="16" rx="4" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.3)"/>
-        <text x="33" y="79" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="7.5">DOM + Vision Pixel-Diff Watch</text>
-        <!-- Voice waveform side panel -->
-        <rect x="190" y="38" width="112" height="54" rx="6" fill="rgba(52,211,153,0.07)" stroke="rgba(52,211,153,0.35)"/>
-        <text x="200" y="50" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="7.5">LIVE VAD · BARGE-IN</text>
-        <g stroke="#34d399" stroke-width="2.2" stroke-linecap="round">
-          <line x1="206" y1="74" x2="206" y2="66"/>
-          <line x1="215" y1="80" x2="215" y2="60"/>
-          <line x1="224" y1="84" x2="224" y2="56"/>
-          <line x1="233" y1="78" x2="233" y2="62"/>
-          <line x1="242" y1="85" x2="242" y2="55"/>
-          <line x1="251" y1="77" x2="251" y2="63"/>
-          <line x1="260" y1="82" x2="260" y2="58"/>
-          <line x1="269" y1="75" x2="269" y2="65"/>
-          <line x1="278" y1="79" x2="278" y2="61"/>
-          <line x1="287" y1="73" x2="287" y2="67"/>
+    voiceAgent: `
+      <svg viewBox="0 0 360 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="6" y="10" width="348" height="110" rx="10" fill="rgba(251,191,36,0.04)" stroke="rgba(251,191,36,0.22)"/>
+        <text x="18" y="29" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">VAPI AI · DEEPGRAM STT · LANGGRAPH + VECTOR RAG</text>
+        <!-- Waveform -->
+        <rect x="18" y="43" width="84" height="42" rx="6" fill="rgba(251,191,36,0.08)" stroke="rgba(251,191,36,0.35)"/>
+        <g stroke="#fbbf24" stroke-width="2" stroke-linecap="round">
+          <line x1="30" y1="68" x2="30" y2="60"/>
+          <line x1="38" y1="74" x2="38" y2="54"/>
+          <line x1="46" y1="78" x2="46" y2="50"/>
+          <line x1="54" y1="72" x2="54" y2="56"/>
+          <line x1="62" y1="77" x2="62" y2="51"/>
+          <line x1="70" y1="71" x2="70" y2="57"/>
+          <line x1="78" y1="75" x2="78" y2="53"/>
+          <line x1="86" y1="68" x2="86" y2="60"/>
         </g>
-        <text x="18" y="108" fill="#7f8aa3" font-family="JetBrains Mono, monospace" font-size="8">WXT · React 19 · Mirage WASM · Vitest + Playwright E2E</text>
+        <path d="M104 64 H118" stroke="#fbbf24" stroke-width="1.3"/>
+        <g font-family="JetBrains Mono, monospace" font-size="8">
+          <rect x="120" y="43" width="104" height="42" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
+          <text x="129" y="59" fill="#f4f6fa">LangGraph</text>
+          <text x="129" y="72" fill="#7f8aa3">GPT-4.1 Tools</text>
+
+          <path d="M226 64 H240" stroke="#34d399" stroke-width="1.3"/>
+          <rect x="242" y="43" width="98" height="42" rx="6" fill="rgba(52,211,153,0.1)" stroke="rgba(52,211,153,0.4)"/>
+          <text x="251" y="59" fill="#34d399">Vector DB</text>
+          <text x="251" y="72" fill="#b4bdd0">Menu &amp; Orders</text>
+        </g>
+        <text x="18" y="106" fill="#7f8aa3" font-family="JetBrains Mono, monospace" font-size="8">Automated phone receptionist · dynamic dish suggestions &amp; JSON orders</text>
+      </svg>
+    `,
+    wealthWise: `
+      <svg viewBox="0 0 360 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="6" y="10" width="348" height="110" rx="10" fill="rgba(52,211,153,0.04)" stroke="rgba(52,211,153,0.22)"/>
+        <text x="18" y="29" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">ANDROID · JAVA · HSQLDB · 90% TEST COVERAGE</text>
+        <g font-family="JetBrains Mono, monospace" font-size="8">
+          <rect x="18" y="44" width="84" height="40" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
+          <text x="27" y="60" fill="#f4f6fa">Android UI</text>
+          <text x="27" y="73" fill="#7f8aa3">Dashboards</text>
+
+          <path d="M104 64 H118" stroke="#38bdf8" stroke-width="1.3"/>
+          <rect x="120" y="44" width="102" height="40" rx="6" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.35)"/>
+          <text x="129" y="60" fill="#38bdf8">Logic Tier</text>
+          <text x="129" y="73" fill="#b4bdd0">Budgets/Goals</text>
+
+          <path d="M224 64 H238" stroke="#34d399" stroke-width="1.3"/>
+          <rect x="240" y="44" width="100" height="40" rx="6" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.45)"/>
+          <text x="249" y="60" fill="#34d399">HSQLDB</text>
+          <text x="249" y="73" fill="#f4f6fa">90% Tested</text>
+        </g>
+        <text x="18" y="106" fill="#7f8aa3" font-family="JetBrains Mono, monospace" font-size="8">Unit, integration &amp; acceptance suites · 140% Agile peer-review score</text>
       </svg>
     `
   };
 
   /* ========================================================================
-     Projects Dataset (Verified from GitHub, Resume, LinkedIn & Local Repos)
+     The 4 Core Resume Projects
      ======================================================================== */
   const PROJECTS = [
     {
-      id: 'macbook-agent-gguf',
-      featured: true,
-      visual: VISUALS.macbookGguf,
-      title: 'MacBook-Agent-GGUF — Zero-Training Compiled Transformer',
-      category: 'ai',
-      categoryLabel: 'AI Systems · ML Compilers',
-      date: 'Nov 2026',
-      metric: '68.9M params · 0 gradient steps · 62/62 tests',
-      shortDesc: 'Analytically synthesized a standard 4-layer Llama GGUF v3 transformer (69.9 MB Q8_0) with zero gradient descent or training data—running natively inside Ollama & llama.cpp to execute 378 structured macOS actions.',
-      architecture: 'Constructs every matrix over orthogonal residual-stream subspaces (n_embd=1408, 4 layers, 22 heads): Layer 0 uses an exact interleaved RoPE recency identity to tag system/screen/user/assistant spans; Layer 1 deploys 13 factored semantic heads plus a prompt-length-invariant assistant step counter; Layers 2–3 evaluate 80 compiled SwiGLU conditional rules and emit structured JSON actions.',
-      highlights: [
-        'Zero backpropagation, zero pretrained weights, and zero external tokenizers—100% standard LLM_ARCH_LLAMA GGUF v3 verified live in Ollama, llama.cpp, MLX, and PyTorch.',
-        'Supports dynamic extraction of integers (0–100), 36 macOS apps, 12 Finder folders, 18 URLs, and 4 screen-state attributes for conditional execution (e.g., skipping Wi-Fi toggle when already enabled).',
-        'Verified end-to-end with a 62-case automated verification suite across both PyTorch and live Ollama inference.'
-      ],
-      stack: ['Python', 'PyTorch', 'MLX', 'GGUF v3', 'Ollama', 'llama.cpp', 'RoPE', 'SwiGLU'],
-      repoStatus: 'Local R&D / Case Study'
-    },
-    {
-      id: 'orderblock-na',
-      featured: true,
-      visual: VISUALS.orderblock,
-      title: 'OrderBlock NA — US & Canadian Intraday Liquidity Terminal',
-      category: 'fullstack',
-      categoryLabel: 'Full-Stack · FinTech · AI',
-      date: 'Dec 2026',
-      metric: '~187 US + TSX tickers · Live WS + iOS',
-      shortDesc: 'Institutional-style intraday Order Block scanner, market breadth scatter strip, sector trajectory tracker, LangGraph co-pilot, and SQLite trading journal spanning NYSE, NASDAQ, and TSX markets.',
-      architecture: 'Unified Dockerized FastAPI + WebSocket backend paired with a React 19 / TypeScript / Tailwind v4 frontend and Capacitor iOS wrapper. Pluggable market data layer supports Yahoo Finance, Alpaca, Twelve Data, and IBKR with an interactive 5m bar-by-bar Session Replay engine and private OTP authentication.',
-      highlights: [
-        'Tracks ~122 S&P 100 / Nasdaq-100 leaders and 65 S&P/TSX 60 Canadian stocks with independent exchange calendars, Top 20 Bullish/Bearish conviction boards, and embedded horizontal volume profiles.',
-        'Custom interactive 5-minute candlestick chart plotting active & broken Order Blocks, VWAP, entry/invalidation/target liquidity levels, and 4-point alignment checks.',
-        'Built-in SQLite trading journal with monthly P&L heatmap, equity curve, live desktop/audio alerts, and Caddy HTTPS Docker Compose + Capacitor iOS packaging.'
-      ],
-      stack: ['React 19', 'TypeScript', 'Tailwind v4', 'FastAPI', 'LangGraph', 'WebSockets', 'SQLite', 'Docker', 'Capacitor iOS'],
-      repoStatus: 'Private Repo / Case Study'
-    },
-    {
-      id: 'chrome-agent',
-      featured: true,
-      visual: VISUALS.chromeAgent,
-      title: 'Chrome-Agent (UnComet) — Live Voice & Vision Browser Agent',
-      category: 'ai',
-      categoryLabel: 'Browser AI · Voice & Vision',
-      date: 'Oct – Nov 2026',
-      metric: 'Hands-free VAD + Barge-in · WASM Vision',
-      shortDesc: 'Chrome MV3 side-panel AI browser assistant that reads, searches, and drives tabs with your own model provider—featuring hands-free Live Voice mode, barge-in steering, and a real-time Vision advisor.',
-      architecture: 'Built on WXT, React 19, and TypeScript with local microphone voice-activity detection (VAD), OpenAI-compatible TTS streaming, and DOM accessibility grounding. Includes a live screen-watch module using local pixel-diff frame filtering to trigger OpenRouter vision or offline Apache-2.0 Mirage WebAssembly inference.',
-      highlights: [
-        'Live Voice Mode keeps the mic open with local turn-taking, barge-in interruption, spoken permission approvals, and adjustable 0.5×–2× playback speed while steering active browser tasks.',
-        'Pixel-diff screen watcher isolates target regions so vision calls fire only after state transitions settle—backed by an offline Mirage WASM fallback and deterministic TypeScript strategy engine.',
-        'Hardened with Vitest unit/counting suites and Playwright end-to-end fixture tests.'
-      ],
-      stack: ['TypeScript', 'React 19', 'Chrome MV3', 'WXT', 'WebAssembly', 'Voice / VAD', 'Playwright', 'Vitest'],
-      repoUrl: 'https://github.com/prititaliya/Chrome-Agent',
-      repoLabel: 'prititaliya/Chrome-Agent'
-    },
-    {
       id: 'pr-code-reviewer',
-      featured: false,
-      title: 'Multi-Agent Serverless PR Code Reviewer',
+      visual: VISUALS.codeReviewer,
+      title: 'Multi-Agent Code Reviewer for GitHub Pull Requests',
       category: 'ai',
       categoryLabel: 'AI Agents · AWS Serverless',
-      date: 'Apr – Aug 2026',
+      date: 'Apr 2026 – Aug 2026',
       metric: 'Parallel LangGraph · <15m Lambda SLA',
-      shortDesc: 'GitHub webhook-driven multi-agent reviewer on AWS Lambda that scans downstream dependent repositories for cross-service breaking changes, posts structured PR comments, and opens automated fix PRs.',
-      architecture: 'Event-driven AWS Lambda + S3 + IAM + Secrets Manager architecture orchestrating concurrent LangGraph agents across security, performance, and cross-repo dependency checks within Lambda’s 15-minute runtime budget.',
+      shortDesc: 'Webhook-triggered multi-agent GitHub PR reviewer on AWS Lambda that scans dependent repositories for cross-service breaking changes, comments on the original PR, and opens a follow-up PR with a proposed fix.',
+      architecture: 'GitHub webhooks trigger an event-driven Python AWS Lambda pipeline secured with IAM and Secrets Manager. Concurrent LangGraph agents run security, performance, and cross-repository dependency checks in parallel to finish well within AWS Lambda’s 15-minute execution limit.',
       highlights: [
-        'Triggered automatically via GitHub webhooks whenever a pull request is opened, inspecting downstream dependent repositories for breaking API or schema changes.',
-        'Posts actionable review comments on the originating PR and opens a follow-up PR with a proposed fix in affected repositories.',
-        'Parallelized LangGraph agent branches in Python so security, performance, and dependency evaluations finish reliably inside AWS Lambda limits.'
+        'Developed LangGraph agents that inspect dependent repositories for breaking changes whenever a pull request is opened.',
+        'Posts structured findings directly on the original pull request and opens a second pull request with a proposed fix in the affected repository.',
+        'Parallelized security, performance, and dependency checks to complete full cross-repo reviews within AWS Lambda’s 15-minute limit.'
       ],
-      stack: ['Python', 'LangGraph', 'AWS Lambda', 'S3', 'IAM', 'Secrets Manager', 'GitHub Actions', 'Webhooks'],
+      stack: ['Python', 'LangGraph', 'AWS Lambda', 'IAM', 'Secrets Manager', 'GitHub Actions', 'GitHub Webhooks'],
       repoUrl: 'https://github.com/prititaliya/Code-Reviewer',
       repoLabel: 'prititaliya/Code-Reviewer'
     },
     {
       id: 'ai-meetings-notetaker',
-      featured: false,
-      title: 'AI Meetings Note Taker (LiveTalk)',
-      category: 'fullstack',
+      visual: VISUALS.meetingNotetaker,
+      title: 'AI Meeting Note Taker',
+      category: 'realtime',
       categoryLabel: 'Realtime Audio · Full-Stack',
-      date: 'Nov – Dec 2025',
+      date: 'Nov 2025 – Dec 2025',
       metric: 'WebRTC + Live Diarization WS',
-      shortDesc: 'Real-time meeting transcription system combining LiveKit WebRTC audio, Speechmatics speaker diarization, OpenAI speaker-name extraction, and live FastAPI WebSocket streaming to React.',
-      architecture: 'LiveKit WebRTC rooms ingest participant audio into a Python FastAPI agent that runs Speechmatics diarization, resolves speaker identities with OpenAI, and fans low-latency labeled transcripts over WebSockets to a TypeScript React UI.',
+      shortDesc: 'Live meeting transcription platform combining LiveKit WebRTC rooms, Speechmatics speaker diarization, OpenAI speaker-name extraction, and FastAPI WebSocket streaming to a React interface.',
+      architecture: 'LiveKit WebRTC ingests live meeting audio into a Python backend where Speechmatics separates individual speakers and OpenAI extracts participant names from conversational context, fanning labeled transcript turns over FastAPI WebSockets to a React client in real time.',
       highlights: [
-        'Built an end-to-end real-time audio ingestion pipeline using LiveKit and WebRTC paired with Speechmatics for automatic speaker diarization.',
-        'Engineered a Python backend that infers speaker names from conversational context via OpenAI and streams live labeled turns to a React interface over FastAPI WebSockets.'
+        'Implemented a live transcription pipeline using LiveKit, WebRTC, and Speechmatics to distinguish speakers and OpenAI to extract their names.',
+        'Streamed labeled speaker transcripts to a React interface over FastAPI WebSockets as participants spoke.'
       ],
-      stack: ['Python', 'LiveKit', 'WebRTC', 'Speechmatics', 'FastAPI', 'WebSockets', 'OpenAI', 'React', 'TypeScript'],
+      stack: ['Python', 'WebRTC', 'LiveKit', 'FastAPI', 'WebSockets', 'React', 'Speechmatics', 'OpenAI'],
       repoUrl: 'https://github.com/prititaliya/LiveTalk-Backend',
       repoLabel: 'prititaliya/LiveTalk-Backend',
       extraRepoUrl: 'https://github.com/prititaliya/LiveTalk-Fronend',
@@ -192,118 +153,62 @@
     },
     {
       id: 'restaurant-voice-agent',
-      featured: false,
-      title: 'Restaurant Voice AI Receptionist',
+      visual: VISUALS.voiceAgent,
+      title: 'Restaurant Voice Agent',
       category: 'ai',
       categoryLabel: 'Voice AI · LangGraph RAG',
       date: 'Aug 2025',
       metric: 'Real-time STT + Vector Menu RAG',
-      shortDesc: 'Autonomous phone receptionist orchestrating Vapi AI, LangGraph state machines, GPT-4.1, and Deepgram STT with a FastAPI + vector database backend for menu lookups and reservations.',
-      architecture: 'Vapi AI handles low-latency telephony while FastAPI webhooks invoke LangGraph state graphs backed by semantic menu retrieval and structured JSON tool responses with graceful error/fallback handling.',
+      shortDesc: 'Automated phone receptionist using Vapi AI, Deepgram speech-to-text, LangGraph, and GPT-4.1 backed by FastAPI and a vector database for mid-call menu recommendations and order handling.',
+      architecture: 'Vapi AI manages live telephony and Deepgram transcribes speech in real time while a FastAPI backend orchestrates LangGraph workflows and vector database retrieval to suggest dishes, answer menu questions, and confirm structured orders.',
       highlights: [
-        'Replaced manual phone handling with conversational ordering, personalized dish recommendations, and reservation flows using Vapi AI, GPT-4.1, and Deepgram.',
-        'Integrated vector database RAG over live menu items with deterministic JSON API responses and fallback clarification loops.'
+        'Developed an AI phone agent using Vapi AI, Deepgram transcription, GPT-4.1, and LangGraph to coordinate menu recommendations and orders.',
+        'Connected FastAPI to a vector database so the agent retrieves relevant menu items and suggests dishes dynamically during live calls.'
       ],
-      stack: ['Vapi AI', 'FastAPI', 'LangGraph', 'GPT-4.1', 'Deepgram', 'Python', 'Vector DB', 'RAG'],
+      stack: ['Python', 'FastAPI', 'LangGraph', 'GPT-4.1', 'Vapi AI', 'Deepgram', 'Vector DB', 'RAG'],
       repoUrl: 'https://github.com/prititaliya/livekit-voice-agent',
       repoLabel: 'prititaliya/livekit-voice-agent'
     },
     {
-      id: 'quizzer-pdf-rag',
-      featured: false,
-      title: 'Quizzer — Interactive PDF Q&A & Study Agent',
-      category: 'ai',
-      categoryLabel: 'RAG · Document Intelligence',
-      date: 'Aug 2025',
-      metric: 'ChromaDB RAG · Adaptive Quizzes',
-      shortDesc: 'LangGraph RAG study assistant that chunks and indexes PDFs into ChromaDB to generate grounded MCQ/open-ended quizzes and power an interactive conversational tutor.',
-      architecture: 'PDF extraction and chunking pipeline feeds embeddings into ChromaDB; LangGraph coordinates quiz generation, answer grading, feedback loops, and document-grounded chat.',
-      highlights: [
-        'Ingests arbitrary PDF study material into ChromaDB and generates grounded multiple-choice and open-ended assessments.',
-        'Includes a conversational study chatbot mode with LangGraph feedback and regeneration loops.'
-      ],
-      stack: ['Python', 'LangGraph', 'LangChain', 'ChromaDB', 'Semantic Search', 'RAG', 'NLP'],
-      repoUrl: 'https://github.com/prititaliya/Quizzer',
-      repoLabel: 'prititaliya/Quizzer'
-    },
-    {
       id: 'wealth-wise',
-      featured: false,
-      title: 'WealthWise — Android Finance & Budget App',
+      visual: VISUALS.wealthWise,
+      title: 'Wealth Wise — Android Finance App',
       category: 'mobile',
       categoryLabel: 'Android · Testing · Agile',
-      date: 'Jan – Apr 2025',
+      date: 'Jan 2025 – Apr 2025',
       metric: '90% test coverage · 140% peer score',
-      shortDesc: 'Team-built Android personal finance app with clean layered architecture, embedded HSQLDB persistence, budget goal projections, and 90% automated test coverage.',
-      architecture: 'Three-tier Java Android architecture decoupling UI activities from business logic and HSQLDB persistence, validated with unit, integration, and acceptance test suites.',
+      shortDesc: 'Team-built Android personal finance and expense tracker featuring layered application logic, embedded HSQLDB persistence, budget projections, and 90% automated test coverage.',
+      architecture: 'Three-tier Java Android application separating UI activities from core budget/goal validation logic and an embedded HSQLDB database, verified by comprehensive unit, integration, and acceptance test suites.',
       highlights: [
-        'Implemented core domain logic for budget validation, category-based expense tracking, and goal-based financial projections backed by HSQLDB.',
-        'Led automated testing efforts to reach 90%+ coverage across unit, integration, and acceptance tests, earning a 140% Agile peer-review score.'
+        'Implemented the application logic connecting the Android UI to HSQLDB for saving, validating, and retrieving financial records and budget projections.',
+        'Wrote unit, integration, and acceptance tests reaching 90% code coverage and earned a 140% Agile peer-review score.'
       ],
-      stack: ['Java', 'Android', 'HSQLDB', 'Unit / Integration Testing', 'Git', 'Agile'],
+      stack: ['Java', 'Android', 'HSQLDB', 'Unit / Integration / Acceptance Testing', 'Git', 'Agile'],
       repoUrl: 'https://github.com/prititaliya/WealthWise',
       repoLabel: 'prititaliya/WealthWise'
-    },
-    {
-      id: 'db-performance-analysis',
-      featured: false,
-      title: 'PostgreSQL Indexing & Query Benchmark',
-      category: 'data',
-      categoryLabel: 'Database Systems · SQL',
-      date: 'Nov 2026',
-      metric: '51K records · 28% lookup speedup',
-      shortDesc: 'Empirical PostgreSQL EXPLAIN ANALYZE benchmark across 51,000 course registration rows quantifying B-tree read gains against write-path index maintenance overhead.',
-      architecture: 'Controlled before/after SQL workload benchmark across five production-style query patterns capturing query plans, buffer reads, and execution latencies.',
-      highlights: [
-        'Benchmarked five SQL read and write operations before and after targeted B-tree indexing on 51,000 course registration records.',
-        'Measured a 28% runtime reduction on grade lookups while diagnosing fee-update latency increases caused by index maintenance overhead.'
-      ],
-      stack: ['PostgreSQL', 'SQL', 'EXPLAIN ANALYZE', 'B-Tree Indexing', 'Query Tuning'],
-      repoUrl: 'https://github.com/prititaliya/Database',
-      repoLabel: 'prititaliya/Database'
-    },
-    {
-      id: 'mexico-census-ml',
-      featured: false,
-      title: 'Mexico Economic Census & Applied ML Suite',
-      category: 'data',
-      categoryLabel: 'Data Science · ML Pipelines',
-      date: '2024 – 2025',
-      metric: '99.56% Spam NB · 20% RecSys lift',
-      shortDesc: 'Statistical analysis of 2019 Mexican economic census earnings across 4 regions & 7 tiers, alongside from-scratch ML pipelines (99.56% Multinomial NB spam classifier & cosine-similarity movie recommender).',
-      architecture: 'Reproducible Jupyter + Python (Pandas, NumPy, Scikit-learn, Seaborn) analytical notebooks covering feature engineering, normalization, and evaluation visualizations.',
-      highlights: [
-        'Analyzed 2019 Mexican economic census earnings with Pandas, Matplotlib, and Seaborn, showing administrative staff consistently out-earned operations staff across all four geographic regions.',
-        'Shipped companion ML repositories including a 99.56%-accurate Multinomial Naive Bayes spam detector and a 1,800+ movie cosine-similarity recommender (35% faster query latency).'
-      ],
-      stack: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'Matplotlib', 'Seaborn', 'Jupyter'],
-      repoUrl: 'https://github.com/prititaliya/average-daily-salaries-in-Mexico-salario-promedio-diario-',
-      repoLabel: 'Mexico Census Analysis',
-      extraRepoUrl: 'https://github.com/prititaliya/Spam-Email-Detection-System',
-      extraRepoLabel: 'Spam Classifier Repo'
     }
   ];
 
   /* ========================================================================
-     Technical Stack Groups
+     Technical Stack Groups (Aligned with Resume & Production Experience)
      ======================================================================== */
   const STACK_GROUPS = [
     {
       num: '01',
-      title: 'AI Agents & LLM Systems',
+      title: 'AI Agents & LLMs',
       skills: [
         'Strands Agents SDK', 'Amazon Bedrock AgentCore', 'LangGraph', 'LangChain',
-        'RAG & Semantic Search', 'MCP', 'OpenAI / GPT-4.1', 'Ollama / GGUF / llama.cpp',
-        'Vapi AI', 'LiveKit', 'Deepgram', 'Speechmatics', 'ChromaDB', 'Pinecone', 'Context Engineering'
+        'OpenAI / GPT-4.1', 'RAG & Semantic Search', 'Vector Databases',
+        'Vapi AI', 'Deepgram', 'Speechmatics', 'Context Engineering'
       ]
     },
     {
       num: '02',
-      title: 'Cloud & Distributed Infrastructure',
+      title: 'Cloud & Distributed Systems',
       skills: [
-        'AWS Lambda', 'Amazon S3', 'API Gateway', 'Amazon ECS', 'CloudFormation',
-        'IAM & Secrets Manager', 'OpenTelemetry', 'GCP BigQuery', 'Docker',
-        'GitHub Actions', 'Caddy', 'MQTT', 'ROS Bags', 'Foxglove'
+        'AWS Lambda', 'Amazon S3', 'API Gateway', 'IAM & Secrets Manager',
+        'OpenTelemetry', 'GCP BigQuery', 'Docker', 'GitHub Actions',
+        'GitHub Webhooks', 'ROS Bags', 'Foxglove'
       ]
     },
     {
@@ -311,17 +216,17 @@
       title: 'Backend, Full-Stack & Mobile',
       skills: [
         'Python', 'TypeScript', 'JavaScript', 'C# / .NET', 'Java', 'SQL',
-        'FastAPI', 'Node.js', 'React 19', 'Vue.js', 'WebSockets', 'WebRTC',
-        'Chrome MV3 / WXT', 'Android', 'Capacitor iOS', 'REST APIs'
+        'FastAPI', 'Node.js', 'Vue.js', 'React', 'WebSockets', 'WebRTC',
+        'LiveKit', 'Android', 'REST APIs'
       ]
     },
     {
       num: '04',
-      title: 'Data Engineering, ML & Testing',
+      title: 'Data Engineering & Testing',
       skills: [
-        'PostgreSQL', 'MySQL', 'SQLite', 'HSQLDB', 'Apache Airflow', 'PySpark',
-        'PyTorch', 'MLX', 'Scikit-learn', 'Pandas', 'NumPy', 'Looker Studio',
-        'Power BI', 'Playwright E2E', 'Vitest', 'Pytest'
+        'PostgreSQL', 'MySQL', 'HSQLDB', 'Pandas', 'NumPy',
+        'Looker Studio', 'ETL Pipelines', 'Zapier',
+        'Unit / Integration / Acceptance Testing', 'Git', 'Agile'
       ]
     }
   ];
@@ -424,7 +329,7 @@
   }
 
   /* ========================================================================
-     Projects Rendering & Deep-Dive Modal
+     Projects Rendering (2x2 Featured Grid) & Deep-Dive Modal
      ======================================================================== */
   function matchesProject(p) {
     const catOk = state.projectFilter === 'all' || p.category === state.projectFilter;
@@ -443,19 +348,16 @@
     return haystack.includes(q);
   }
 
-  function projectCardMarkup(p, isFeatured) {
-    const chips = p.stack.slice(0, isFeatured ? 4 : 4)
+  function projectCardMarkup(p) {
+    const chips = p.stack.slice(0, 4)
       .map((s) => `<span class="mini-tag">${escapeHtml(s)}</span>`)
       .join('');
 
     return `
-      <button type="button" class="project-card ${isFeatured ? 'is-featured' : ''}" data-open-project="${p.id}">
-        ${isFeatured ? `
-          <div class="project-visual">
-            <span class="project-flagship-tag">Flagship</span>
-            ${p.visual}
-          </div>
-        ` : ''}
+      <button type="button" class="project-card is-featured" data-open-project="${p.id}">
+        <div class="project-visual">
+          ${p.visual}
+        </div>
         <div class="project-body">
           <div class="project-meta-line">
             <span>${escapeHtml(p.categoryLabel)}</span>
@@ -474,34 +376,18 @@
   }
 
   function renderProjects() {
-    const featuredGrid = document.getElementById('featured-projects-grid');
-    const moreGrid = document.getElementById('more-projects-grid');
+    const grid = document.getElementById('projects-grid');
     const emptyEl = document.getElementById('projects-empty');
-
     const filtered = PROJECTS.filter(matchesProject);
-    const showFlagshipRow = state.projectFilter === 'all' && !state.projectQuery.trim();
 
     if (filtered.length === 0) {
-      featuredGrid.innerHTML = '';
-      featuredGrid.style.display = 'none';
-      moreGrid.innerHTML = '';
+      grid.innerHTML = '';
       emptyEl.style.display = 'block';
       return;
     }
 
     emptyEl.style.display = 'none';
-
-    if (showFlagshipRow) {
-      const featured = filtered.filter((p) => p.featured);
-      const rest = filtered.filter((p) => !p.featured);
-      featuredGrid.style.display = '';
-      featuredGrid.innerHTML = featured.map((p) => projectCardMarkup(p, true)).join('');
-      moreGrid.innerHTML = rest.map((p) => projectCardMarkup(p, false)).join('');
-    } else {
-      featuredGrid.innerHTML = '';
-      featuredGrid.style.display = 'none';
-      moreGrid.innerHTML = filtered.map((p) => projectCardMarkup(p, p.featured)).join('');
-    }
+    grid.innerHTML = filtered.map(projectCardMarkup).join('');
   }
 
   function openProjectModal(projectId) {
@@ -518,7 +404,7 @@
         </a>
         ${p.extraRepoUrl ? `<a href="${p.extraRepoUrl}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm"><span>${escapeHtml(p.extraRepoLabel)} ↗</span></a>` : ''}
       `
-      : `<span class="mini-tag" style="padding: 7px 12px;">${escapeHtml(p.repoStatus || 'Case Study')}</span>`;
+      : '';
 
     document.getElementById('project-modal-body').innerHTML = `
       ${p.visual ? `<div style="margin-bottom: 18px; border-radius: 12px; overflow: hidden; background: #0c1018; border: 1px solid var(--border); padding: 14px; display:flex; justify-content:center;">${p.visual}</div>` : ''}
@@ -584,7 +470,7 @@
   }
 
   /* ========================================================================
-     Modal Management (Project, Resume, Command Palette)
+     Modal Management (Project, Resume, Letter, Command Palette)
      ======================================================================== */
   function openModal(id) {
     const el = document.getElementById(id);
@@ -684,7 +570,6 @@
       header.classList.toggle('is-scrolled', window.scrollY > 12);
     }, { passive: true });
 
-    // Reveal animations
     const reveals = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       const revealObs = new IntersectionObserver((entries) => {
@@ -700,7 +585,6 @@
       reveals.forEach((el) => el.classList.add('is-visible'));
     }
 
-    // Active nav highlight
     const sections = ['experience', 'projects', 'stack', 'background', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -778,7 +662,6 @@
       const skillBtn = e.target.closest('[data-skill-filter]');
       if (skillBtn) {
         const skill = skillBtn.getAttribute('data-skill-filter');
-        // Extract primary keyword for cross-filtering projects
         const keyword = skill.split(/[\/(·]/)[0].trim();
         state.selectedSkill = skill;
         state.projectFilter = 'all';
@@ -847,7 +730,7 @@
         e.preventDefault();
         const cmd = filteredCmds[state.cmdIndex];
         closeModal('cmd-modal');
-        cmd.run();
+        if (cmd) cmd.run();
       }
     });
 

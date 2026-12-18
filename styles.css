@@ -1048,22 +1048,22 @@ button {
 }
 
 .project-card.is-featured .project-visual {
-  height: 176px;
+  height: 164px;
   border-bottom: 1px solid var(--border);
   background: #0c1018;
   position: relative;
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding: 36px 12px 10px;
+  padding: 14px 16px;
 }
 
 .project-card.is-featured .project-visual svg {
   width: 100%;
   height: auto;
-  max-height: 130px;
-  max-width: 310px;
+  max-height: 136px;
+  max-width: 390px;
 }
 
 .project-flagship-tag {
