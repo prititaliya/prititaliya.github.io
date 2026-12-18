@@ -5,7 +5,7 @@
   const RESUME_URL = './assets/Prit_Italiya_Resume.pdf';
 
   /* ========================================================================
-     4 Resume Projects with Interactive Execution Step-Through Data
+     4 Resume Projects with Interactive Step-Through Details
      ======================================================================== */
   const PROJECTS = [
     {
@@ -14,33 +14,33 @@
       title: 'Multi-Agent Code Reviewer for GitHub Pull Requests',
       shortTitle: 'Multi-Agent Code Reviewer',
       domain: 'AWS Lambda · LangGraph · Webhooks',
-      date: 'Apr — Aug 2026',
-      summary: 'A webhook-driven GitHub code reviewer that inspects dependent downstream repositories for breaking changes, comments directly on the opening pull request, and submits a follow-up PR with a proposed fix.',
+      date: 'Apr to Aug 2026',
+      summary: 'I built a GitHub PR reviewer on AWS Lambda that checks dependent repos for breaking changes whenever someone opens a pull request, comments on the original PR, and opens a second PR with a suggested fix.',
       steps: [
         {
           label: 'Webhook',
-          spec: 'GitHub → Lambda',
-          detail: 'A pull request event fires a GitHub webhook into an AWS Lambda handler authenticated via IAM and Secrets Manager.'
+          spec: 'GitHub to Lambda',
+          detail: 'Opening a pull request hits a GitHub webhook that invokes a Python AWS Lambda handler scoped with IAM and Secrets Manager.'
         },
         {
-          label: 'Fan-Out',
-          spec: 'Parallel LangGraph',
-          detail: 'Concurrent LangGraph branches execute security, performance, and dependency checks simultaneously to finish within AWS Lambda’s 15-minute execution ceiling.'
+          label: 'Parallel Runs',
+          spec: 'LangGraph',
+          detail: 'Security, performance, and dependency checks run in parallel branches through LangGraph so the whole review finishes inside Lambda’s 15-minute limit.'
         },
         {
-          label: 'Impact Scan',
+          label: 'Downstream Check',
           spec: 'Cross-Repo Diff',
-          detail: 'Agents inspect dependent repositories against the proposed diff to flag breaking API signatures or behavioral regressions before merge.'
+          detail: 'The agents read dependent repositories against the incoming diff to catch broken callers or contract changes before merge.'
         },
         {
-          label: 'Dual Output',
-          spec: 'Review + Fix PR',
-          detail: 'Posts grounded findings directly on the originating PR and opens a second pull request with a proposed compatibility fix in the affected repository.'
+          label: 'Review & Fix',
+          spec: 'Comment + Fix PR',
+          detail: 'Posts review findings directly on the original pull request and opens a follow-up PR with a proposed fix in the affected repo.'
         }
       ],
       outcomes: [
-        'Automated cross-repository breaking-change detection and remediation across linked services.',
-        'Parallelized security, performance, and dependency agents to stay comfortably under AWS Lambda’s 15-minute timeout.'
+        'Catches breaking cross-repo changes automatically and drafts a fix PR in the dependent repository.',
+        'Runs security, performance, and dependency checks concurrently to fit inside AWS Lambda’s 15-minute ceiling.'
       ],
       stack: 'Python · LangGraph · AWS Lambda · IAM · Secrets Manager · GitHub Actions · Webhooks',
       repoUrl: 'https://github.com/prititaliya/Code-Reviewer',
@@ -52,33 +52,33 @@
       title: 'AI Meeting Note Taker',
       shortTitle: 'AI Meeting Note Taker',
       domain: 'LiveKit · WebRTC · FastAPI · React',
-      date: 'Nov — Dec 2025',
-      summary: 'Real-time meeting transcription pipeline that separates live speakers, resolves participant names from conversational cues, and streams labeled dialogue to a browser interface with minimal lag.',
+      date: 'Nov to Dec 2025',
+      summary: 'A live meeting transcription tool that separates speakers on the fly, pulls their names from what they say, and streams the labeled transcript to a React screen while the call is still happening.',
       steps: [
         {
-          label: 'Audio Ingest',
+          label: 'Audio Feed',
           spec: 'LiveKit WebRTC',
-          detail: 'Live meeting audio streams over WebRTC rooms managed by LiveKit directly into the Python media worker.'
+          detail: 'Live call audio enters through a LiveKit WebRTC room and feeds directly into a Python backend worker.'
         },
         {
           label: 'Diarization',
-          spec: 'Speechmatics STT',
-          detail: 'Speechmatics transcribes speech live while distinguishing individual speaker turns as participants talk over or alternate with each other.'
+          spec: 'Speechmatics',
+          detail: 'Speechmatics transcribes audio live and separates individual speakers as people take turns talking.'
         },
         {
-          label: 'Name Binding',
-          spec: 'OpenAI Extraction',
-          detail: 'OpenAI parses conversational introductions and references to map anonymous speaker clusters to real participant names.'
+          label: 'Speaker Names',
+          spec: 'OpenAI',
+          detail: 'OpenAI scans conversational cues and introductions to replace generic speaker IDs with actual participant names.'
         },
         {
-          label: 'Live Stream',
+          label: 'Live UI',
           spec: 'FastAPI WebSockets',
-          detail: 'Labeled transcript frames push immediately over FastAPI WebSockets into a React interface as the conversation unfolds.'
+          detail: 'Labeled transcript lines stream over FastAPI WebSockets straight into a React frontend as participants speak.'
         }
       ],
       outcomes: [
-        'End-to-end live diarization and automatic speaker-name labeling without manual pre-registration.',
-        'Low-latency Python FastAPI WebSocket fan-out powering a responsive React transcript UI.'
+        'Separates speakers live with Speechmatics and resolves participant names using OpenAI.',
+        'Streams labeled transcript updates to a React interface over FastAPI WebSockets with no manual refresh.'
       ],
       stack: 'Python · WebRTC · LiveKit · FastAPI · WebSockets · React · Speechmatics · OpenAI',
       repoUrl: 'https://github.com/prititaliya/LiveTalk-Backend',
@@ -93,32 +93,32 @@
       shortTitle: 'Restaurant Voice Agent',
       domain: 'Vapi AI · Deepgram · LangGraph · RAG',
       date: 'Aug 2025',
-      summary: 'Conversational phone receptionist capable of answering menu questions, suggesting dishes dynamically from a live menu index, and capturing structured customer orders over natural voice calls.',
+      summary: 'A phone receptionist for restaurants that listens to callers, looks up real dishes from a vector database mid-call, suggests options, and handles order requests over natural conversation.',
       steps: [
         {
-          label: 'Telephony',
-          spec: 'Vapi AI Voice',
-          detail: 'Vapi AI handles inbound call audio, turn-taking, and low-latency voice synthesis with fallback prompts for noisy clarifications.'
+          label: 'Phone Call',
+          spec: 'Vapi AI',
+          detail: 'Vapi AI handles call audio, turn-taking, and spoken replies, with fallback prompts when a caller needs clarification.'
         },
         {
-          label: 'Live STT',
-          spec: 'Deepgram Stream',
-          detail: 'Deepgram transcribes caller requests in real time and forwards utterances to the FastAPI orchestration backend.'
+          label: 'Transcription',
+          spec: 'Deepgram STT',
+          detail: 'Deepgram transcribes caller speech in real time and sends each turn to the FastAPI backend.'
         },
         {
-          label: 'Menu RAG',
+          label: 'Menu Lookup',
           spec: 'FastAPI + Vector DB',
-          detail: 'FastAPI queries a vector database of restaurant menu items so the agent grounds recommendations in actual dishes and dietary constraints.'
+          detail: 'FastAPI queries a vector database of menu items so suggestions match real dishes, ingredients, and prices during the call.'
         },
         {
-          label: 'Order Flow',
+          label: 'Order State',
           spec: 'LangGraph + GPT-4.1',
-          detail: 'A LangGraph state graph driven by GPT-4.1 validates items, handles follow-ups, and emits structured JSON responses for order booking.'
+          detail: 'LangGraph with GPT-4.1 tracks conversation state, handles follow-up questions, and outputs clean JSON for order capture.'
         }
       ],
       outcomes: [
-        'Replaced manual phone inquiry handling with menu-grounded recommendations and structured JSON order orchestration.',
-        'Designed graceful fallback clarification paths so calls stay natural when callers change requests mid-sentence.'
+        'Pairs Vapi AI, Deepgram, and LangGraph so callers can ask about the menu and place orders by phone.',
+        'Backs dish recommendations with vector database lookup through FastAPI instead of hardcoded prompts.'
       ],
       stack: 'Python · FastAPI · LangGraph · GPT-4.1 · Vapi AI · Deepgram · Vector DB · RAG',
       repoUrl: 'https://github.com/prititaliya/livekit-voice-agent',
@@ -127,36 +127,36 @@
     {
       id: 'wealth-wise',
       num: '04',
-      title: 'Wealth Wise — Android Finance App',
+      title: 'Wealth Wise (Android Finance App)',
       shortTitle: 'Wealth Wise',
       domain: 'Android · Java · HSQLDB · 90% Coverage',
-      date: 'Jan — Apr 2025',
-      summary: 'Team-built Android personal finance and budgeting application separating presentation, validation logic, and embedded relational storage, backed by comprehensive automated testing.',
+      date: 'Jan to Apr 2025',
+      summary: 'An Android expense and budgeting app built with a university Agile team. I handled the logic tier connecting the UI to HSQLDB and led the testing suite up to 90% code coverage.',
       steps: [
         {
           label: 'Android UI',
-          spec: 'Activities / Views',
-          detail: 'Interactive income, expense, and budget dashboards built for clean daily entry and immediate category summaries.'
+          spec: 'Java / Android',
+          detail: 'Screens for logging income and expenses, tracking categories, and viewing budget progress.'
         },
         {
-          label: 'Logic Tier',
-          spec: 'Java Domain Layer',
-          detail: 'Decoupled application logic validates budgets, aggregates category spend, and computes goal-based financial projections.'
+          label: 'App Logic',
+          spec: 'Budget & Goals',
+          detail: 'Application layer validates budget limits, groups transactions by category, and runs goal-based projections.'
         },
         {
-          label: 'Persistence',
+          label: 'Storage',
           spec: 'Embedded HSQLDB',
-          detail: 'Structured SQL schema persists and queries financial records reliably inside an embedded HSQLDB engine.'
+          detail: 'Saves and queries user financial records reliably inside an embedded HSQLDB database.'
         },
         {
-          label: 'Verification',
-          spec: '90% Test Coverage',
-          detail: 'Unit, integration, and acceptance test suites lock down core financial workflows and prevent regressions across Agile sprints.'
+          label: 'Tests',
+          spec: '90% Code Coverage',
+          detail: 'Unit, integration, and acceptance tests verify core flows across sprints and prevent regressions.'
         }
       ],
       outcomes: [
-        'Achieved 90% automated code coverage across unit, integration, and acceptance test suites.',
-        'Earned a 140% peer-review score in a collaborative Agile team for technical execution and architecture.'
+        'Reached 90% code coverage across unit, integration, and acceptance test suites.',
+        'Earned a 140% peer-review score from teammates for technical work and documentation.'
       ],
       stack: 'Java · Android · HSQLDB · Unit / Integration / Acceptance Testing · Git · Agile',
       repoUrl: 'https://github.com/prititaliya/WealthWise',
@@ -179,7 +179,7 @@
   }
 
   /* ========================================================================
-     Live Winnipeg Local Clock (America/Winnipeg)
+     Live Winnipeg Local Clock
      ======================================================================== */
   function startClock() {
     const el = document.getElementById('wpg-clock');
@@ -261,7 +261,7 @@
   }
 
   /* ========================================================================
-     PTx Trimble Term II Interactive Cost-Trace Switch
+     PTx Trimble Term 2 Interactive Cost Comparison
      ======================================================================== */
   function setTraceMode(mode) {
     const isAfter = mode === 'after';
@@ -279,9 +279,9 @@
     if (!fig) return;
 
     if (isAfter) {
-      fig.textContent = '$0.50–$0.80';
+      fig.textContent = '$0.50-$0.80';
       fig.classList.add('is-saved');
-      sub.textContent = 'per diagnostic event · ~99% cost reduction';
+      sub.textContent = 'per diagnostic event (~99% reduction)';
       tokLabel.textContent = 'Cached + Summarized';
       tokBar.style.width = '6%';
       tokBar.classList.add('is-accent');
@@ -289,9 +289,9 @@
       dbBar.style.width = '3%';
       dbBar.classList.add('is-accent');
     } else {
-      fig.textContent = '$50–$80';
+      fig.textContent = '$50-$80';
       fig.classList.remove('is-saved');
-      sub.textContent = 'per diagnostic event · uncached full history';
+      sub.textContent = 'per diagnostic event (uncached full history)';
       tokLabel.textContent = 'Raw Unbounded Context';
       tokBar.style.width = '96%';
       tokBar.classList.remove('is-accent');
@@ -302,7 +302,7 @@
   }
 
   /* ========================================================================
-     2-Pane Interactive Project Specimen Folio
+     2-Pane Interactive Project Inspector
      ======================================================================== */
   function renderSpecimen() {
     const indexEl = document.getElementById('specimen-index');
@@ -334,7 +334,7 @@
     sheetEl.innerHTML = `
       <div>
         <div class="sheet-top-bar">
-          <span>Specimen ${p.num} / 04 · ${esc(p.date)}</span>
+          <span>Project ${p.num} / 04 · ${esc(p.date)}</span>
           <div class="sheet-links">
             <a href="${p.repoUrl}" target="_blank" rel="noopener">GitHub: ${esc(p.repoLabel)} ↗</a>
             ${p.extraRepoUrl ? `<a href="${p.extraRepoUrl}" target="_blank" rel="noopener">${esc(p.extraRepoLabel)} ↗</a>` : ''}
@@ -346,11 +346,11 @@
 
         <div class="pipeline-box">
           <div class="pipeline-header">
-            <span>Execution Flow — Select Stage</span>
+            <span>How It Runs (Select Stage)</span>
             <span>Stage 0${state.activeStepIdx + 1} / 0${p.steps.length}</span>
           </div>
 
-          <div class="pipeline-steps" role="group" aria-label="Architecture execution stages">
+          <div class="pipeline-steps" role="group" aria-label="Execution stages">
             ${p.steps.map((s, sIdx) => `
               <button
                 type="button"
@@ -381,12 +381,12 @@
   }
 
   /* ========================================================================
-     Inline Email Copy (Morphs text in place — zero floating toast clutter)
+     Inline Email Copy
      ======================================================================== */
   function copyEmailInline(triggerEl) {
     const original = triggerEl.textContent;
     const finish = () => {
-      triggerEl.textContent = 'Copied — ' + EMAIL;
+      triggerEl.textContent = 'Copied: ' + EMAIL;
       clearTimeout(triggerEl._copyTimer);
       triggerEl._copyTimer = setTimeout(() => {
         triggerEl.textContent = original;
@@ -416,7 +416,7 @@
   }
 
   /* ========================================================================
-     Archival Lightbox (Resume PDF & Signed Naos Letter)
+     Document Lightbox (Resume PDF & Signed Naos Letter)
      ======================================================================== */
   function openLightbox(id) {
     if (id === 'resume-lightbox' && !state.resumeLoaded) {

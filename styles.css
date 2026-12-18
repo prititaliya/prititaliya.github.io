@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Prit Italiya — Engineering Field Sheet / Architectural Monograph
+   Prit Italiya | Engineering Field Sheet / Portfolio
    Uncoated warm archival paper, carbon graphite ink, signal vermilion.
-   Zero rounded card boxes, zero neon glows, zero template boilerplate.
+   Zero card grids, zero neon glows, zero template boilerplate.
    ========================================================================== */
 
 :root {
@@ -499,7 +499,7 @@ img {
 }
 
 /* ==========================================================================
-   Section Headers (Bold Editorial Rules — Zero SaaS Kickers)
+   Section Headers (Bold Editorial Rules)
    ========================================================================== */
 .band {
   padding: 64px 0;
@@ -535,7 +535,7 @@ img {
 }
 
 /* ==========================================================================
-   Work / Experience — 3-Column Ruled Chronicle with Physical Margin Artifacts
+   Work / Experience: 3-Column Ruled Chronicle with Open Margin Notes
    ========================================================================== */
 .chronicle {
   display: grid;
@@ -632,11 +632,13 @@ img {
 }
 
 .chron-points li::before {
-  content: '—';
+  content: '';
   position: absolute;
-  left: 0;
-  color: var(--vermilion);
-  font-family: var(--font-mono);
+  left: 2px;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  background: var(--vermilion);
 }
 
 .chron-tools {
@@ -647,11 +649,11 @@ img {
   line-height: 1.7;
 }
 
-/* Right Margin Artifacts (Interactive Cost Plate, Spec Note, Pinned Naos Letter) */
+/* Open Margin Notes (No enclosed card boxes) */
 .margin-plate {
-  border: 1px solid var(--rule);
-  background: var(--paper-sheet);
-  padding: 16px;
+  border-left: 1px solid var(--rule);
+  padding: 2px 0 4px 20px;
+  background: transparent;
 }
 
 .margin-plate-head {
@@ -852,7 +854,7 @@ img {
 }
 
 /* ==========================================================================
-   Projects — Interactive 2-Pane Specimen Folio (The 4 Resume Projects)
+   Projects: Interactive 2-Pane Specimen Folio (4 Resume Projects)
    ========================================================================== */
 .specimen-layout {
   display: grid;
@@ -1097,11 +1099,13 @@ img {
 }
 
 .sheet-outcomes li::before {
-  content: '—';
+  content: '';
   position: absolute;
-  left: 0;
-  color: var(--vermilion);
-  font-family: var(--font-mono);
+  left: 2px;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  background: var(--vermilion);
 }
 
 .sheet-colophon {
@@ -1119,7 +1123,7 @@ img {
 
 /* ==========================================================================
    Index & Dossier (Technical Index + Education + Volunteering + Credentials)
-   Pure Swiss Typographic Ledger — ZERO Dark Rounded Boxes
+   Pure Swiss Typographic Ledger
    ========================================================================== */
 .index-table {
   margin: 0;
