@@ -1,32 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-plate="paper">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prit Italiya — Software &amp; AI Systems Engineer</title>
-  <meta name="description" content="Prit Italiya — Computer Science Honours (Co-op) student at the University of Manitoba. Building production AI agents, AWS cloud infrastructure, real-time systems, and data pipelines." />
+  <title>Prit Italiya — Software Engineer</title>
+  <meta name="description" content="Prit Italiya — Computer Science Honours (Co-op) at the University of Manitoba. Autonomous tractor software at PTx Trimble, data engineering at Naos, AI agents, and cloud backend systems." />
   <meta name="author" content="Prit Italiya" />
   <link rel="canonical" href="https://prititaliya.me/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-  <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://prititaliya.me/" />
-  <meta property="og:title" content="Prit Italiya — Software &amp; AI Systems Engineer" />
-  <meta property="og:description" content="AI Agents, AWS Cloud Infrastructure, Full-Stack Systems, and Data Engineering. Two co-op terms at PTx Trimble (OutRun Autonomous Tractors) and Data Engineering at Naos Blockchain Capital." />
+  <meta property="og:title" content="Prit Italiya — Software Engineer" />
+  <meta property="og:description" content="Software for autonomous tractors, AWS cloud pipelines, and real-time AI systems. University of Manitoba CS Honours (Co-op)." />
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
 
-  <!-- Prevent theme flash -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('prit-theme');
-        if (saved === 'light' || saved === 'dark') {
-          document.documentElement.setAttribute('data-theme', saved);
+        var plate = localStorage.getItem('prit-plate');
+        if (plate === 'darkroom' || plate === 'paper') {
+          document.documentElement.setAttribute('data-plate', plate);
         }
       } catch (e) {}
     })();
@@ -35,671 +32,485 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Ambient Background -->
-  <div class="bg-canvas" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="bg-glow-1"></div>
-    <div class="bg-glow-2"></div>
-  </div>
+  <!-- Left Architectural Vernier Spine -->
+  <aside class="spine no-print" aria-label="Page Reading Spine">
+    <a href="#top" class="spine-mark" aria-label="Back to top">P</a>
 
-  <!-- Sticky Navigation -->
-  <header class="site-header" id="site-header">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Prit Italiya Home">
-        <span class="brand-mark" aria-hidden="true">P</span>
-        <span>prititaliya.me</span>
-      </a>
+    <div class="spine-track">
+      <div class="spine-needle" id="spine-needle" aria-hidden="true"></div>
+      <a href="#top" class="spine-label is-active" data-spine="top">Intro</a>
+      <a href="#work" class="spine-label" data-spine="work">Work</a>
+      <a href="#projects" class="spine-label" data-spine="projects">Systems</a>
+      <a href="#dossier" class="spine-label" data-spine="dossier">Dossier</a>
+      <a href="#contact" class="spine-label" data-spine="contact">Contact</a>
+    </div>
 
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#experience" data-nav="experience">Experience</a></li>
-          <li><a href="#projects" data-nav="projects">Projects</a></li>
-          <li><a href="#stack" data-nav="stack">Stack</a></li>
-          <li><a href="#background" data-nav="background">Background</a></li>
-          <li><a href="#contact" data-nav="contact">Contact</a></li>
-        </ul>
-      </nav>
+    <button type="button" class="spine-plate-btn" id="plate-toggle-spine" title="Switch Paper / Darkroom ink plate">
+      <span id="plate-toggle-label">Ink</span>
+    </button>
+  </aside>
 
-      <div class="nav-actions">
-        <button type="button" class="icon-btn hide-sm" id="open-cmd-btn" title="Quick jump (⌘K)" aria-label="Open command palette">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z" />
-          </svg>
-          <span class="kbd">⌘K</span>
-        </button>
-
-        <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle dark/light theme" aria-label="Toggle color theme">
-          <svg id="theme-icon-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
-          </svg>
-          <svg id="theme-icon-moon" style="display:none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
-          </svg>
-        </button>
-
-        <button type="button" class="btn btn-primary btn-sm" data-action="open-resume">
-          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
-          </svg>
-          <span>Resume</span>
-        </button>
+  <!-- Architectural Title Block -->
+  <header class="title-block no-print">
+    <div class="sheet-wrap title-block-inner">
+      <div class="tb-id">
+        <a href="#top">Prit Italiya</a>
+        <span class="tb-coord" aria-label="Location and local time in Winnipeg">
+          <span>/</span>
+          <span>49.895°N 97.138°W</span>
+          <span>·</span>
+          <span id="wpg-clock">WPG --:--:--</span>
+        </span>
       </div>
+
+      <nav class="tb-nav" aria-label="Primary">
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#dossier" data-nav="dossier" class="tb-hide-xs">Dossier</a>
+        <a href="#contact" data-nav="contact" class="tb-hide-xs">Contact</a>
+        <button type="button" class="tb-resume-link" data-open-lightbox="resume-lightbox">Resume ↗</button>
+      </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" class="sheet-wrap">
     <!-- =================================================================== -->
-    <!-- HERO                                                                -->
+    <!-- MASTHEAD / HERO SPREAD                                              -->
     <!-- =================================================================== -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <div class="status-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Open to Summer 2027 Co-op &amp; New Grad Roles</span>
-            </div>
+    <section class="masthead">
+      <div class="masthead-grid">
+        <div class="masthead-left">
+          <div class="edition-line">
+            <span>Sheet No. 2026</span>
+            <span>University of Manitoba · CS Honours (Co-op)</span>
+            <span class="flag">Open · Summer 2027 Co-op &amp; New Grad</span>
+          </div>
 
-            <h1 class="hero-title">
-              Engineering <span class="accent-text">AI agents</span>, resilient cloud pipelines, and real-time software.
-            </h1>
+          <h1 class="display-headline">
+            Software for <em>autonomous tractors</em>, cloud pipelines, and real-time AI systems.
+          </h1>
 
-            <p class="hero-lead">
-              I'm <strong>Prit Italiya</strong>, a Computer Science Honours (Co-op) student with a Statistics minor at the
-              <strong>University of Manitoba</strong>. Across two co-op terms at <strong>PTx Trimble</strong> (OutRun autonomous tractors)
-              and a data engineering internship at <strong>Naos Blockchain Capital</strong>, I've built diagnostic LLM agents,
-              high-throughput AWS telemetry pipelines, and full-stack operator interfaces.
+          <div class="masthead-subgrid">
+            <p class="intro-prose">
+              I'm <strong>Prit Italiya</strong>, a Computer Science Honours student (minor in Statistics) in Winnipeg.
+              Over two co-op terms at <strong>PTx Trimble</strong>, I built an Amazon Bedrock diagnostic agent, isolated read-replica AWS infrastructure, a resumable S3 ROS-bag uploader, and a C# Lambda streaming pipeline for OutRun autonomous tractors.
+              Earlier, I built BigQuery ETL pipelines and executive dashboards as a Data Engineering Intern at <strong>Naos</strong>.
             </p>
 
-            <div class="hero-cta-row">
-              <a href="#projects" class="btn btn-primary">
-                <span>Explore Selected Work</span>
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                </svg>
-              </a>
-              <button type="button" class="btn btn-secondary" data-action="open-resume">
-                <span>Preview Resume PDF</span>
-              </button>
-              <button type="button" class="btn btn-ghost" data-action="copy-email">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
-                </svg>
-                <span>italiypb@myumanitoba.ca</span>
-              </button>
-            </div>
+            <ul class="spec-ledger" aria-label="Summary particulars">
+              <li>
+                <span class="spec-key">Based</span>
+                <span class="spec-val">Winnipeg, MB</span>
+              </li>
+              <li>
+                <span class="spec-key">Degree</span>
+                <span class="spec-val">B.C.Sc. Honours · 3.7 GPA</span>
+              </li>
+              <li>
+                <span class="spec-key">Expected</span>
+                <span class="spec-val">Dec 2027</span>
+              </li>
+              <li>
+                <span class="spec-key">Email</span>
+                <span class="spec-val">
+                  <button type="button" class="inline-link" data-copy-email>italiypb@myumanitoba.ca</button>
+                </span>
+              </li>
+              <li>
+                <span class="spec-key">Phone</span>
+                <span class="spec-val"><a href="tel:+14319902685" class="inline-link">+1 (431) 990-2685</a></span>
+              </li>
+            </ul>
+          </div>
 
-            <div class="hero-social-row">
-              <a href="https://github.com/prititaliya" target="_blank" rel="noopener" class="social-link">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-                </svg>
-                <span>github.com/prititaliya</span>
-              </a>
-              <a href="https://www.linkedin.com/in/prititaliya" target="_blank" rel="noopener" class="social-link">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.11 1 2.48 1 4.98 2.12 4.98 3.5zM.5 8.5H4.5V23.5H.5V8.5zM8.5 8.5H12.3V10.55H12.35C12.88 9.55 14.18 8.5 16.1 8.5C20.1 8.5 20.85 11.05 20.85 14.35V23.5H16.85V15.3C16.85 13.35 16.82 10.85 14.2 10.85C11.55 10.85 11.15 12.95 11.15 15.15V23.5H7.15V8.5H8.5z" />
-                </svg>
-                <span>linkedin.com/in/prititaliya</span>
-              </a>
-              <a href="tel:+14319902685" class="social-link">
-                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
-                </svg>
-                <span>+1 (431) 990-2685</span>
-              </a>
+          <div class="masthead-actions no-print">
+            <button type="button" class="action-primary" data-open-lightbox="resume-lightbox">
+              <span>Inspect Resume PDF</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <a href="https://github.com/prititaliya" target="_blank" rel="noopener" class="action-plain">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/prititaliya" target="_blank" rel="noopener" class="action-plain">LinkedIn ↗</a>
+            <button type="button" class="action-plain" data-open-lightbox="letter-lightbox">Naos Reference Letter ↗</button>
+          </div>
+        </div>
+
+        <figure class="contact-print" style="margin: 0;">
+          <div class="contact-print-frame">
+            <img src="./assets/prit-portrait.jpg" alt="Prit Italiya outdoors in Winnipeg winter" width="675" height="900" />
+          </div>
+          <figcaption class="contact-print-caption">
+            <span>Fig. 01 — Prit Italiya</span>
+            <span>WPG / MB</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- WORK CHRONICLE (WITH INTERACTIVE MARGIN ARTIFACTS)                  -->
+    <!-- =================================================================== -->
+    <section class="band" id="work">
+      <div class="band-head">
+        <h2 class="band-title">Work Experience</h2>
+        <span class="band-meta">2024 — 2026 · Agricultural Robotics &amp; Fintech</span>
+      </div>
+
+      <div class="chronicle">
+        <!-- PTx Trimble Term 2 -->
+        <article class="chronicle-row">
+          <div>
+            <div class="chron-dates">Sep — Dec 2026</div>
+            <div class="chron-place">Winnipeg, MB</div>
+            <span class="chron-term">Co-op · Term II</span>
+          </div>
+
+          <div>
+            <h3 class="chron-company">
+              <a href="https://ptxtrimble.com" target="_blank" rel="noopener">PTx Trimble ↗</a>
+            </h3>
+            <p class="chron-role">Software Developer Co-op · OutRun Autonomous Tractor Platform</p>
+
+            <ul class="chron-points">
+              <li>Built a graph-based AI diagnostic agent with the Strands Agents SDK (TypeScript harness and Python graph workflow with OR-branching) on Amazon Bedrock, pairing diagnostic APIs with version-matched source code across repositories to isolate autonomous tractor fault root causes and severity.</li>
+              <li>Designed an isolated AWS environment combining Bedrock AgentCore, a dedicated API Gateway, read-only Lambda endpoints, and a read-only database proxy querying a read replica so diagnostic workloads never affect the primary database.</li>
+              <li>Profiled token consumption with Bedrock AgentCore Observability (OpenTelemetry), then introduced caching and older-message summarization to bring per-event diagnostic cost from $50–$80 down to $0.50–$0.80 (~99% reduction in tests).</li>
+              <li>Developed a live TypeScript fleet dashboard for support staff to monitor active autonomous machines, inspect faults, and invoke remote controls from one screen.</li>
+            </ul>
+
+            <div class="chron-tools">
+              Strands Agents SDK · Amazon Bedrock AgentCore · OpenTelemetry · TypeScript · Python · AWS Lambda · API Gateway
             </div>
           </div>
 
-          <!-- Profile Telemetry Card -->
-          <aside class="profile-card" aria-label="Quick Profile Summary">
-            <div class="avatar-wrap">
-              <img
-                src="https://avatars.githubusercontent.com/u/71205033?v=4"
-                alt="Prit Italiya"
-                class="avatar-img"
-                width="64"
-                height="64"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
-              />
-              <div class="avatar-fallback" style="display:none" aria-hidden="true">PI</div>
-              <div>
-                <div class="profile-name">Prit Italiya</div>
-                <div class="profile-handle">@prititaliya</div>
+          <!-- Interactive Cost-Trace Switch Plate -->
+          <aside class="margin-plate" aria-label="Interactive Bedrock Diagnostic Cost Optimization Plate">
+            <div class="margin-plate-head">
+              <span>Plate A · OTel Cost Trace</span>
+              <span>Bedrock</span>
+            </div>
+
+            <div class="trace-switch no-print" role="group" aria-label="Compare before and after observability tuning">
+              <button type="button" data-trace-mode="before">Before OTel</button>
+              <button type="button" class="is-active" data-trace-mode="after">After Tuning</button>
+            </div>
+
+            <div id="trace-cost-figure" class="trace-cost-figure is-saved">$0.50–$0.80</div>
+            <div id="trace-cost-sub" class="trace-cost-sub">per diagnostic event · ~99% cost reduction</div>
+
+            <div class="trace-bars">
+              <div class="trace-bar-row">
+                <div style="display:flex; justify-content:space-between;">
+                  <span>Token Load</span>
+                  <span id="trace-token-label">Cached + Summarized</span>
+                </div>
+                <div class="trace-bar-track">
+                  <div id="trace-token-bar" class="trace-bar-fill is-accent" style="width: 6%;"></div>
+                </div>
+              </div>
+              <div class="trace-bar-row">
+                <div style="display:flex; justify-content:space-between;">
+                  <span>Primary DB Load</span>
+                  <span id="trace-db-label">0% (Read Replica)</span>
+                </div>
+                <div class="trace-bar-track">
+                  <div id="trace-db-bar" class="trace-bar-fill is-accent" style="width: 3%;"></div>
+                </div>
               </div>
             </div>
 
-            <div class="profile-meta">
-              <div class="profile-meta-row">
-                <span class="profile-meta-label">Location</span>
-                <span class="profile-meta-val">Winnipeg, MB</span>
-              </div>
-              <div class="profile-meta-row">
-                <span class="profile-meta-label">Degree</span>
-                <span class="profile-meta-val">B.C.Sc. Honours · 3.7 GPA</span>
-              </div>
-              <div class="profile-meta-row">
-                <span class="profile-meta-label">Graduation</span>
-                <span class="profile-meta-val">Dec 2027 (Co-op)</span>
-              </div>
-              <div class="profile-meta-row">
-                <span class="profile-meta-label">Recent</span>
-                <span class="profile-meta-val">PTx Trimble (2 Terms)</span>
-              </div>
-              <div class="profile-meta-row">
-                <span class="profile-meta-label">Open Source</span>
-                <span class="profile-meta-val">49 Public Repos</span>
-              </div>
-            </div>
-
-            <div class="profile-focus-tags">
-              <span class="mini-tag">AI Agents</span>
-              <span class="mini-tag">AWS Cloud</span>
-              <span class="mini-tag">Python / TS / C#</span>
-              <span class="mini-tag">Data Eng</span>
+            <div class="trace-topology">
+              AgentCore → Dedicated API GW → Read-Only Lambda → Read Replica Proxy
             </div>
           </aside>
-        </div>
+        </article>
 
-        <!-- Impact Metrics Strip -->
-        <div class="metrics-strip">
-          <div class="metric-card">
-            <div class="metric-value"><span class="metric-accent">99%</span></div>
-            <div class="metric-label">LLM diagnostic cost cut ($50–$80 → $0.50–$0.80 / event) via OTel tracing &amp; caching</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">50 <span class="metric-accent">GB</span></div>
-            <div class="metric-label">ROS bag telemetry streamed from Amazon S3 → Foxglove in under 15 min via C# Lambda</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value"><span class="metric-accent">90%</span></div>
-            <div class="metric-label">Unit, integration &amp; acceptance test coverage on Wealth Wise Android finance app</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value"><span class="metric-accent">40%</span></div>
-            <div class="metric-label">Faster Python &amp; SQL ETL pipeline runtime into GCP BigQuery at Naos Blockchain Capital</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- EXPERIENCE                                                          -->
-    <!-- =================================================================== -->
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-header">
+        <!-- PTx Trimble Term 1 -->
+        <article class="chronicle-row">
           <div>
-            <div class="section-kicker">01 / Industry Experience</div>
-            <h2 class="section-title">Production Engineering Track Record</h2>
-            <p class="section-subtitle">
-              Hands-on ownership across autonomous agricultural robotics, serverless AWS infrastructure, and fintech data pipelines.
-            </p>
+            <div class="chron-dates">Jan — Apr 2026</div>
+            <div class="chron-place">Winnipeg, MB</div>
+            <span class="chron-term">Co-op · Term I</span>
           </div>
-          <div class="filter-bar no-print" id="exp-filters" role="group" aria-label="Filter experience highlights">
-            <button type="button" class="pill-btn is-active" data-exp-filter="all">All Roles</button>
-            <button type="button" class="pill-btn" data-exp-filter="ai">AI &amp; Agents</button>
-            <button type="button" class="pill-btn" data-exp-filter="cloud">Cloud &amp; Backend</button>
-            <button type="button" class="pill-btn" data-exp-filter="data">Data &amp; Telemetry</button>
-          </div>
-        </div>
 
-        <div class="timeline" id="experience-timeline">
-          <!-- PTx Trimble Term 2 -->
-          <article class="exp-item reveal" data-exp-tags="ai cloud">
-            <div class="exp-node is-highlight" aria-hidden="true">PTx</div>
-            <div class="exp-card">
-              <div class="exp-top">
-                <div>
-                  <div class="exp-company-row">
-                    <a href="https://ptxtrimble.com" target="_blank" rel="noopener" class="exp-company">PTx Trimble</a>
-                    <span class="exp-badge">Co-op Term 2</span>
-                  </div>
-                  <p class="exp-role">Software Developer Co-op · OutRun Autonomous Tractor Platform</p>
-                </div>
-                <div class="exp-meta">
-                  Sep 2026 – Dec 2026<br />
-                  Winnipeg, MB
-                </div>
-              </div>
-
-              <ul class="exp-bullets">
-                <li>
-                  Built a <strong>graph-based AI diagnostic agent</strong> using the Strands Agents SDK (TypeScript harness + Python graph workflow with OR-branching) on Amazon Bedrock, pairing diagnostic APIs with version-matched source code across repositories to pinpoint autonomous tractor fault root causes and severity.
-                </li>
-                <li>
-                  Architected an <strong>isolated AWS environment</strong> combining Bedrock AgentCore, a dedicated API Gateway, read-only Lambda endpoints, and a read-only database proxy querying a read replica to keep diagnostic traffic completely off the primary production database.
-                </li>
-                <li>
-                  Traced token bottlenecks using <strong>Bedrock AgentCore Observability (OpenTelemetry)</strong>, implementing caching and conversation summarization to cut diagnostic costs from <strong>$50–$80 down to $0.50–$0.80 per event (~99% reduction)</strong> in tests.
-                </li>
-                <li>
-                  Developed a <strong>live TypeScript fleet dashboard</strong> enabling support staff to monitor active autonomous machines, inspect fault diagnostics, and trigger remote controls from a single screen.
-                </li>
-              </ul>
-
-              <div class="arch-strip" aria-label="Diagnostic Agent AWS Architecture Summary">
-                <div class="arch-strip-title">
-                  <span>Isolated Diagnostic Agent Topology</span>
-                  <span>~99% cost cut via OTel + caching</span>
-                </div>
-                <div class="arch-flow">
-                  <span class="arch-box is-accent">Strands Graph Agent (TS/Py)</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-box">Bedrock AgentCore</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-box">Dedicated API GW</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-box">Read-Only Lambda</span>
-                  <span class="arch-arrow">→</span>
-                  <span class="arch-box">DB Read Replica</span>
-                </div>
-              </div>
-
-              <div class="exp-chips">
-                <span class="mini-tag">Strands Agents SDK</span>
-                <span class="mini-tag">Amazon Bedrock AgentCore</span>
-                <span class="mini-tag">OpenTelemetry</span>
-                <span class="mini-tag">TypeScript</span>
-                <span class="mini-tag">Python</span>
-                <span class="mini-tag">AWS Lambda</span>
-                <span class="mini-tag">API Gateway</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- PTx Trimble Term 1 -->
-          <article class="exp-item reveal" data-exp-tags="cloud data">
-            <div class="exp-node" aria-hidden="true">PTx</div>
-            <div class="exp-card">
-              <div class="exp-top">
-                <div>
-                  <div class="exp-company-row">
-                    <a href="https://ptxtrimble.com" target="_blank" rel="noopener" class="exp-company">PTx Trimble</a>
-                    <span class="exp-badge">Co-op Term 1</span>
-                  </div>
-                  <p class="exp-role">Software Developer Co-op · Cloud Telemetry &amp; Web / iPad</p>
-                </div>
-                <div class="exp-meta">
-                  Jan 2026 – Apr 2026<br />
-                  Winnipeg, MB
-                </div>
-              </div>
-
-              <ul class="exp-bullets">
-                <li>
-                  Eliminated manual field boundary drawing by integrating partner APIs into the <strong>Vue web application</strong> through AWS API Gateway for automated boundary imports.
-                </li>
-                <li>
-                  Engineered a <strong>resumable multipart Amazon S3 upload pipeline</strong> for large ROS bags with event-driven state management that pauses automatically during active fieldwork and recovers cleanly after network drops or power loss.
-                </li>
-                <li>
-                  Built a serverless <strong>C# / .NET AWS Lambda</strong> streaming pipeline moving uploaded ROS bag telemetry directly from S3 to Foxglove, verified at <strong>50 GB transferred within 15 minutes</strong>.
-                </li>
-                <li>
-                  Implemented in-app iPad video streaming using a dynamic chunked playlist architecture to bypass AWS presigned URL limits on <strong>8 GB video files</strong>.
-                </li>
-              </ul>
-
-              <div class="exp-chips">
-                <span class="mini-tag">C# / .NET</span>
-                <span class="mini-tag">AWS S3 Multipart</span>
-                <span class="mini-tag">AWS Lambda</span>
-                <span class="mini-tag">Vue.js</span>
-                <span class="mini-tag">ROS Bags</span>
-                <span class="mini-tag">Foxglove</span>
-                <span class="mini-tag">API Gateway</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Naos Blockchain Capital -->
-          <article class="exp-item reveal" data-exp-tags="data">
-            <div class="exp-node" aria-hidden="true">NBC</div>
-            <div class="exp-card">
-              <div class="exp-top">
-                <div>
-                  <div class="exp-company-row">
-                    <a href="https://naos.xyz" target="_blank" rel="noopener" class="exp-company">Naos Blockchain Capital</a>
-                    <span class="exp-badge">Internship</span>
-                  </div>
-                  <p class="exp-role">Data Engineering Intern · Fintech &amp; Portfolio Analytics</p>
-                </div>
-                <div class="exp-meta">
-                  Nov 2024 – Mar 2025<br />
-                  New Haven, CT (Remote)
-                </div>
-              </div>
-
-              <ul class="exp-bullets">
-                <li>
-                  Built a scalable <strong>Google BigQuery data warehouse</strong> consolidating HubSpot CRM, MySQL operational databases, and payment processor feeds via automated <strong>Python (Pandas), SQL, and Zapier ETL pipelines</strong>, cutting processing time by <strong>40%</strong> and improving BigQuery query performance by <strong>~30%</strong>.
-                </li>
-                <li>
-                  Built executive <strong>Looker Studio / Google Data Studio dashboards</strong> comparing sales performance by representative, increasing executive visibility by <strong>30%</strong>.
-                </li>
-                <li>
-                  Collaborated with co-founders on cloud data architecture and predictive analytics models supporting portfolio decisions, improving forecasting accuracy by <strong>25%</strong>.
-                </li>
-              </ul>
-
-              <div class="letter-callout">
-                <div class="letter-callout-text">
-                  <div class="letter-callout-kicker">Verified Completion &amp; Reference Letter · Naos Blockchain Inc.</div>
-                  <p class="letter-callout-quote">
-                    &ldquo;Prit worked independently on building a scalable data warehouse on Google BigQuery&hellip; proved good abilities for independent work, including with limited technical guidance.&rdquo;
-                    <span class="letter-callout-author">— Renato Carregha, CEO &amp; Founder (<a href="https://naos.xyz" target="_blank" rel="noopener">naos.xyz</a>)</span>
-                  </p>
-                </div>
-                <div class="letter-callout-actions no-print">
-                  <button type="button" class="btn btn-secondary btn-sm" data-action="open-naos-letter">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
-                    </svg>
-                    <span>View Letter</span>
-                  </button>
-                  <a href="./assets/Naos_Internship_Letter.pdf" download="Prit_Italiya_Naos_Internship_Letter.pdf" class="btn btn-ghost btn-sm">
-                    <span>PDF ↓</span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="exp-chips">
-                <span class="mini-tag">Python</span>
-                <span class="mini-tag">SQL</span>
-                <span class="mini-tag">GCP BigQuery</span>
-                <span class="mini-tag">Looker Studio</span>
-                <span class="mini-tag">MySQL</span>
-                <span class="mini-tag">HubSpot ETL</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- PROJECTS                                                            -->
-    <!-- =================================================================== -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-header">
           <div>
-            <div class="section-kicker">02 / Selected Engineering Work</div>
-            <h2 class="section-title">Selected Projects</h2>
-            <p class="section-subtitle">
-              Four core projects across multi-agent AWS automation, real-time WebRTC transcription, conversational voice AI, and test-driven Android engineering. Click any card to inspect architecture &amp; outcomes.
-            </p>
+            <h3 class="chron-company">
+              <a href="https://ptxtrimble.com" target="_blank" rel="noopener">PTx Trimble ↗</a>
+            </h3>
+            <p class="chron-role">Software Developer Co-op · Cloud Telemetry &amp; Web / iPad</p>
+
+            <ul class="chron-points">
+              <li>Eliminated manual field boundary drawing by integrating partner APIs into the Vue web application through AWS API Gateway for automated boundary imports.</li>
+              <li>Engineered a resumable multipart Amazon S3 upload pipeline for large ROS bags with event-driven state management that pauses during active fieldwork and recovers automatically after network outages or power loss.</li>
+              <li>Built a serverless C# / .NET AWS Lambda pipeline streaming uploaded ROS bag telemetry directly from S3 to Foxglove, completing a 50 GB transfer within 15 minutes in tests.</li>
+              <li>Implemented in-app iPad video streaming using a dynamic chunked playlist architecture to overcome AWS presigned URL limits on 8 GB video files.</li>
+            </ul>
+
+            <div class="chron-tools">
+              C# · .NET · AWS S3 Multipart · AWS Lambda · Vue.js · API Gateway · ROS Bags · Foxglove
+            </div>
           </div>
-          <div class="search-input-wrap no-print">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z" />
-            </svg>
-            <input type="search" id="project-search" class="search-input" placeholder="Search projects or tech..." aria-label="Search projects" />
-          </div>
-        </div>
 
-        <div class="filter-bar no-print" id="project-filters" style="margin-bottom: 24px;" role="group" aria-label="Filter projects by domain">
-          <button type="button" class="pill-btn is-active" data-project-filter="all">All (4)</button>
-          <button type="button" class="pill-btn" data-project-filter="ai">AI &amp; Agents</button>
-          <button type="button" class="pill-btn" data-project-filter="realtime">Realtime &amp; Full-Stack</button>
-          <button type="button" class="pill-btn" data-project-filter="mobile">Mobile &amp; Testing</button>
-        </div>
+          <aside class="margin-plate" aria-label="Telemetry pipeline benchmarks">
+            <div class="margin-plate-head">
+              <span>Plate B · Telemetry Specs</span>
+              <span>S3 / C#</span>
+            </div>
+            <ul class="field-specs">
+              <li>
+                <strong>50 GB / 15 min</strong>
+                <span>C# Lambda stream · S3 → Foxglove</span>
+              </li>
+              <li>
+                <strong>Resumable ROS Uploader</strong>
+                <span>Pauses during fieldwork; recovers from power &amp; cell drops</span>
+              </li>
+              <li>
+                <strong>8 GB iPad Playback</strong>
+                <span>Dynamic chunked playlist bypassing presigned URL caps</span>
+              </li>
+            </ul>
+          </aside>
+        </article>
 
-        <!-- 2x2 Featured Projects Grid -->
-        <div class="projects-grid projects-grid-featured" id="projects-grid"></div>
-
-        <div class="empty-state" id="projects-empty" style="display:none;">
-          No projects match that filter.
-          <button type="button" id="reset-project-filters" style="color: var(--accent); text-decoration: underline; margin-left: 6px;">Reset filters</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- TECHNICAL STACK                                                     -->
-    <!-- =================================================================== -->
-    <section class="section" id="stack">
-      <div class="container">
-        <div class="section-header">
+        <!-- Naos Blockchain Capital -->
+        <article class="chronicle-row">
           <div>
-            <div class="section-kicker">03 / Capabilities &amp; Tooling</div>
-            <h2 class="section-title">Technical Stack</h2>
-            <p class="section-subtitle">
-              Click any technology to filter matching projects above, or search across my engineering toolkit.
-            </p>
+            <div class="chron-dates">Nov 2024 — Mar 2025</div>
+            <div class="chron-place">New Haven, CT · Remote</div>
+            <span class="chron-term">Internship</span>
           </div>
-          <div class="search-input-wrap no-print">
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z" />
-            </svg>
-            <input type="search" id="stack-search" class="search-input" placeholder="Filter skills (e.g. AWS, PyTorch)..." aria-label="Filter skills" />
-          </div>
-        </div>
 
-        <div class="stack-grid" id="stack-grid"></div>
-        <div class="empty-state" id="stack-empty" style="display:none;">No matching skills found.</div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- EDUCATION, VOLUNTEERING & CERTIFICATIONS                            -->
-    <!-- =================================================================== -->
-    <section class="section" id="background">
-      <div class="container">
-        <div class="section-header">
           <div>
-            <div class="section-kicker">04 / Academic &amp; Community</div>
-            <h2 class="section-title">Education, Leadership &amp; Credentials</h2>
-          </div>
-        </div>
+            <h3 class="chron-company">
+              <a href="https://naos.xyz" target="_blank" rel="noopener">Naos Blockchain Capital ↗</a>
+            </h3>
+            <p class="chron-role">Data Engineering Intern · Fintech &amp; Data Warehousing</p>
 
-        <div class="bg-two-col">
-          <!-- Left: Education & Volunteering -->
-          <div style="display: grid; gap: 20px;">
-            <div class="panel-card reveal">
-              <h3 class="panel-heading">Education</h3>
-              <div class="edu-list">
-                <div class="edu-row">
-                  <div class="edu-badge">UM</div>
-                  <div class="edu-content">
-                    <a href="https://umanitoba.ca" target="_blank" rel="noopener" class="edu-school">University of Manitoba</a>
-                    <div class="edu-degree">B.C.Sc. Honours (Co-op Option), Minor in Statistics · GPA 3.7</div>
-                    <div class="edu-dates">Jan 2023 – Dec 2027 (Expected) · Winnipeg, MB</div>
-                  </div>
-                </div>
-                <div class="edu-row">
-                  <div class="edu-badge">ICM</div>
-                  <div class="edu-content">
-                    <a href="https://www.icmanitoba.ca" target="_blank" rel="noopener" class="edu-school">International College of Manitoba</a>
-                    <div class="edu-degree">UTP Stage II — Science · GPA 3.68 · Peer Educator &amp; Mentor</div>
-                    <div class="edu-dates">Jan 2023 – Dec 2023 · Winnipeg, MB</div>
-                  </div>
-                </div>
-                <div class="edu-row">
-                  <div class="edu-badge">GTU</div>
-                  <div class="edu-content">
-                    <a href="https://www.gtu.ac.in" target="_blank" rel="noopener" class="edu-school">Gujarat Technological University</a>
-                    <div class="edu-degree">Diploma in Engineering, Information &amp; Technology · 9.09 CGPA</div>
-                    <div class="edu-dates">Aug 2019 – Jul 2022 · Gujarat, India</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <ul class="chron-points">
+              <li>Built a scalable Google BigQuery data warehouse consolidating HubSpot CRM, operational MySQL databases, and payment processor data via automated Python (Pandas), SQL, and Zapier ETL pipelines, cutting processing time by 40%.</li>
+              <li>Optimized BigQuery SQL queries and schema design to improve query performance by ~30%.</li>
+              <li>Designed interactive Looker Studio / Google Data Studio dashboards letting founders compare sales performance by representative (+30% executive visibility) and contributed predictive analytics models (+25% forecasting accuracy).</li>
+            </ul>
 
-            <div class="panel-card reveal">
-              <h3 class="panel-heading">Leadership &amp; Volunteering</h3>
-              <div class="edu-list">
-                <div class="edu-row">
-                  <div class="edu-badge">CSSA</div>
-                  <div class="edu-content">
-                    <div class="edu-school">UM CS &amp; Science Students' Associations</div>
-                    <div class="edu-degree">Peer Tutor &amp; Accessibility Advocate — COMP1010, COMP1020 &amp; STAT1150</div>
-                    <div class="edu-dates">Sep 2024 – May 2025 · 80% of students reported clearer comprehension</div>
-                  </div>
-                </div>
-                <div class="edu-row">
-                  <div class="edu-badge">ICM</div>
-                  <div class="edu-content">
-                    <div class="edu-school">International College of Manitoba</div>
-                    <div class="edu-degree">Peer Educator &amp; Academic Workshop Facilitator</div>
-                    <div class="edu-dates">Jan 2024 – Sep 2024 · 30+ students · 50+ hours · 70% avg grade lift</div>
-                  </div>
-                </div>
-              </div>
+            <div class="chron-tools">
+              Python · Pandas · SQL · GCP BigQuery · MySQL · HubSpot · Zapier · Looker Studio
             </div>
           </div>
 
-          <!-- Right: Certifications & Engineering Principles -->
-          <div style="display: grid; gap: 20px; align-content: start;">
-            <div class="panel-card reveal">
-              <h3 class="panel-heading">Verified Certifications</h3>
-              <div class="cert-list" style="margin-top: 0;">
-                <a href="https://freecodecamp.org/certification/PritItaliya/javascript-algorithms-and-data-structures" target="_blank" rel="noopener" class="cert-item">
-                  <span class="cert-title">JavaScript Algorithms &amp; Data Structures</span>
-                  <span class="cert-org">freeCodeCamp ↗</span>
-                </a>
-                <a href="https://www.studysection.com/users/socialMedia/NjAzMzQy/cHJpdGl0YWxpeWEyMjQ0QGdtYWlsLmNvbQ==" target="_blank" rel="noopener" class="cert-item">
-                  <span class="cert-title">Node.js (Foundation &amp; Advanced)</span>
-                  <span class="cert-org">StudySection ↗</span>
-                </a>
-                <a href="https://www.studysection.com/users/socialMedia/NTk2NzE3/cHJpdGl0YWxpeWEyMjQ0QGdtYWlsLmNvbQ==" target="_blank" rel="noopener" class="cert-item">
-                  <span class="cert-title">JavaScript Programming (Foundation &amp; Advanced)</span>
-                  <span class="cert-org">StudySection ↗</span>
-                </a>
-                <div class="cert-item">
-                  <span class="cert-title">Amazon Web Services (AWS) Skill Assessment</span>
-                  <span class="cert-org">LinkedIn Verified</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="panel-card reveal">
-              <h3 class="panel-heading">How I Work</h3>
-              <ul class="exp-bullets" style="margin-top: 0;">
-                <li><strong>End-to-end ownership:</strong> from math or prototype notebook to containerized service, CI/CD, and cloud observability.</li>
-                <li><strong>Cost &amp; latency discipline:</strong> profile first with OpenTelemetry and EXPLAIN ANALYZE before scaling hardware.</li>
-                <li><strong>Real-world resilience:</strong> build for intermittent field networks, power loss, read-replica isolation, and clean automated recovery.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- CONTACT                                                             -->
-    <!-- =================================================================== -->
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="contact-banner reveal">
+          <!-- Pinned Signed Reference Letter -->
           <div>
-            <div class="section-kicker" style="margin-bottom: 6px;">05 / Get In Touch</div>
-            <h2 class="contact-title">Let's build something ambitious.</h2>
-            <p class="contact-copy">
-              Actively exploring Summer 2027 Co-op and New Grad roles in Applied AI, Backend/Cloud Engineering, and Full-Stack Systems.
-            </p>
-          </div>
-
-          <div class="contact-actions">
-            <button type="button" class="btn btn-primary" data-action="copy-email">
-              <span>Copy Email</span>
+            <button type="button" class="pinned-letter" data-open-lightbox="letter-lightbox" aria-label="Open signed Naos Blockchain Inc. internship reference letter">
+              <div class="pinned-letter-thumb">
+                <img src="./assets/Naos_Internship_Letter.jpg" alt="Miniature preview of signed Naos internship completion letter" loading="lazy" />
+              </div>
+              <div class="pinned-letter-meta">
+                <span class="pinned-letter-signer">Renato Carregha, CEO · naos.xyz</span>
+                <span class="pinned-letter-cta">Read ↗</span>
+              </div>
             </button>
-            <a href="./assets/Prit_Italiya_Resume.pdf" download="Prit_Italiya_Resume.pdf" class="btn btn-secondary">
-              <span>Download Resume PDF</span>
-            </a>
-            <a href="https://www.linkedin.com/in/prititaliya" target="_blank" rel="noopener" class="btn btn-ghost">
-              <span>LinkedIn ↗</span>
-            </a>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PROJECTS — INTERACTIVE 2-PANE SPECIMEN FOLIO (4 RESUME PROJECTS)    -->
+    <!-- =================================================================== -->
+    <section class="band" id="projects">
+      <div class="band-head">
+        <h2 class="band-title">Selected Projects</h2>
+        <span class="band-meta">4 Systems · Click any row or step through execution flow</span>
+      </div>
+
+      <div class="specimen-layout">
+        <div class="specimen-index" id="specimen-index" role="tablist" aria-label="Resume Projects"></div>
+        <div class="specimen-sheet" id="specimen-sheet" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- DOSSIER — TECHNICAL INDEX, EDUCATION, VOLUNTEERING & CREDENTIALS    -->
+    <!-- =================================================================== -->
+    <section class="band" id="dossier">
+      <div class="band-head">
+        <h2 class="band-title">Technical Index &amp; Background</h2>
+        <span class="band-meta">Stack · Academics · Community · Credentials</span>
+      </div>
+
+      <ul class="index-table" aria-label="Technical skills">
+        <li>
+          <span class="index-label">Languages</span>
+          <span class="index-values">Python, TypeScript, JavaScript, C#, Java, SQL</span>
+        </li>
+        <li>
+          <span class="index-label">AI &amp; Agents</span>
+          <span class="index-values">Strands Agents SDK, Amazon Bedrock AgentCore, LangGraph, OpenAI (GPT-4.1), Retrieval-Augmented Generation (RAG), Vector Databases, Vapi AI, Deepgram, Speechmatics</span>
+        </li>
+        <li>
+          <span class="index-label">Cloud &amp; Data</span>
+          <span class="index-values">AWS (Lambda, S3, API Gateway, IAM, Secrets Manager), OpenTelemetry, GCP BigQuery, PostgreSQL, MySQL, HSQLDB, Pandas, Looker Studio, Docker, GitHub Actions</span>
+        </li>
+        <li>
+          <span class="index-label">Frameworks &amp; Realtime</span>
+          <span class="index-values">FastAPI, .NET, Node.js, Vue.js, React, WebSockets, WebRTC, LiveKit, Android, REST APIs, Git</span>
+        </li>
+      </ul>
+
+      <div class="dossier-columns">
+        <!-- Education -->
+        <div>
+          <h3 class="dossier-subhead">Education</h3>
+          <div class="ruled-entries">
+            <div class="ruled-entry">
+              <div class="ruled-entry-title">
+                <a href="https://umanitoba.ca" target="_blank" rel="noopener">University of Manitoba ↗</a>
+              </div>
+              <div class="ruled-entry-date">2023 — 2027</div>
+              <p class="ruled-entry-sub">Bachelor of Computer Science Honours (Co-op Option), Minor in Statistics · GPA 3.7 · Winnipeg, MB</p>
+            </div>
+
+            <div class="ruled-entry">
+              <div class="ruled-entry-title">
+                <a href="https://www.icmanitoba.ca" target="_blank" rel="noopener">International College of Manitoba ↗</a>
+              </div>
+              <div class="ruled-entry-date">2023</div>
+              <p class="ruled-entry-sub">UTP Stage II — Science · GPA 3.68 · Winnipeg, MB</p>
+            </div>
+
+            <div class="ruled-entry">
+              <div class="ruled-entry-title">
+                <a href="https://www.gtu.ac.in" target="_blank" rel="noopener">Gujarat Technological University ↗</a>
+              </div>
+              <div class="ruled-entry-date">2019 — 2022</div>
+              <p class="ruled-entry-sub">Diploma in Engineering, Information &amp; Technology · 9.09 CGPA · Gujarat, India</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teaching & Verified Credentials -->
+        <div>
+          <h3 class="dossier-subhead">Teaching &amp; Community</h3>
+          <div class="ruled-entries">
+            <div class="ruled-entry">
+              <div class="ruled-entry-title">UM CS &amp; Science Students' Associations</div>
+              <div class="ruled-entry-date">2024 — 2025</div>
+              <p class="ruled-entry-sub">Peer Tutor &amp; Accessibility Advocate for COMP1010, COMP1020, and STAT1150; 80% of students reported clearer comprehension.</p>
+            </div>
+
+            <div class="ruled-entry">
+              <div class="ruled-entry-title">International College of Manitoba</div>
+              <div class="ruled-entry-date">Jan — Sep 2024</div>
+              <p class="ruled-entry-sub">Peer Educator &amp; Mentor supporting 30+ students across 50+ hours with a 70% average grade improvement.</p>
+            </div>
+          </div>
+
+          <h3 class="dossier-subhead" style="margin-top: 34px;">Certifications</h3>
+          <ul class="cert-ruled">
+            <li>
+              <a href="https://freecodecamp.org/certification/PritItaliya/javascript-algorithms-and-data-structures" target="_blank" rel="noopener" class="cert-row">
+                <span>JavaScript Algorithms &amp; Data Structures</span>
+                <span class="cert-issuer">freeCodeCamp ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.studysection.com/users/socialMedia/NjAzMzQy/cHJpdGl0YWxpeWEyMjQ0QGdtYWlsLmNvbQ==" target="_blank" rel="noopener" class="cert-row">
+                <span>Node.js (Foundation &amp; Advanced)</span>
+                <span class="cert-issuer">StudySection ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.studysection.com/users/socialMedia/NTk2NzE3/cHJpdGl0YWxpeWEyMjQ0QGdtYWlsLmNvbQ==" target="_blank" rel="noopener" class="cert-row">
+                <span>JavaScript Programming (Foundation &amp; Advanced)</span>
+                <span class="cert-issuer">StudySection ↗</span>
+              </a>
+            </li>
+            <li>
+              <div class="cert-row">
+                <span>Amazon Web Services (AWS) Skill Assessment</span>
+                <span class="cert-issuer">LinkedIn</span>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
+
+    <!-- =================================================================== -->
+    <!-- CONTACT & COLOPHON                                                  -->
+    <!-- =================================================================== -->
+    <section class="colophon-band" id="contact">
+      <div class="colophon-grid">
+        <div>
+          <h2 class="colophon-headline">
+            Open for Summer 2027 Co-op and New Grad engineering roles.
+          </h2>
+          <button type="button" class="colophon-email" data-copy-email>italiypb@myumanitoba.ca</button>
+        </div>
+
+        <div class="colophon-links">
+          <a href="https://github.com/prititaliya" target="_blank" rel="noopener">
+            <span>GitHub</span><span>↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/prititaliya" target="_blank" rel="noopener">
+            <span>LinkedIn</span><span>↗</span>
+          </a>
+          <a href="./assets/Prit_Italiya_Resume.pdf" download="Prit_Italiya_Resume.pdf">
+            <span>Resume PDF</span><span>↓</span>
+          </a>
+          <button type="button" data-open-lightbox="letter-lightbox">
+            <span>Naos Reference</span><span>↗</span>
+          </button>
+          <a href="tel:+14319902685">
+            <span>+1 (431) 990-2685</span><span>↗</span>
+          </a>
+          <a href="https://naos.xyz" target="_blank" rel="noopener">
+            <span>naos.xyz</span><span>↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-foot">
+      <span>Prit Italiya · Winnipeg, Manitoba · <span id="foot-year">2026</span></span>
+      <button type="button" id="plate-toggle-footer" class="no-print" style="text-transform: uppercase; letter-spacing: 0.08em;">
+        Switch Plate: <span id="plate-footer-label">Darkroom</span>
+      </button>
+    </footer>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>© <span id="footer-year">2026</span> Prit Italiya · Winnipeg, MB · Built with semantic HTML, CSS &amp; vanilla JS</div>
-      <div class="footer-links">
-        <a href="https://github.com/prititaliya" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/prititaliya" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:italiypb@myumanitoba.ca">Email</a>
-        <button type="button" data-action="open-resume" style="color:inherit; font-size:inherit;">Resume PDF</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Project Deep-Dive Modal -->
-  <div class="backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <div>
-          <div id="project-modal-kicker" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); text-transform: uppercase;"></div>
-          <h3 id="project-modal-title" style="margin: 2px 0 0; font-family: var(--font-display); font-size: 1.2rem;"></h3>
-        </div>
-        <button type="button" class="modal-close" data-close-modal="project-modal" aria-label="Close project details">✕</button>
-      </div>
-      <div class="modal-body" id="project-modal-body"></div>
-    </div>
-  </div>
-
-  <!-- Resume PDF Preview Modal -->
-  <div class="backdrop" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
-    <div class="modal-panel" style="max-width: 860px;">
-      <div class="modal-header">
-        <div>
-          <h3 id="resume-modal-title" style="margin: 0; font-family: var(--font-display); font-size: 1.05rem;">Prit_Italiya_Resume.pdf</h3>
-          <div style="font-size: 0.76rem; color: var(--ink-muted);">One-page software engineering resume</div>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <a href="./assets/Prit_Italiya_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Open Tab ↗</a>
-          <a href="./assets/Prit_Italiya_Resume.pdf" download="Prit_Italiya_Resume.pdf" class="btn btn-primary btn-sm">Download ↓</a>
-          <button type="button" class="modal-close" data-close-modal="resume-modal" aria-label="Close resume preview">✕</button>
+  <!-- Resume Lightbox -->
+  <div class="lightbox" id="resume-lightbox" role="dialog" aria-modal="true" aria-labelledby="resume-lb-title">
+    <div class="lightbox-sheet">
+      <div class="lightbox-bar">
+        <h3 id="resume-lb-title" class="lightbox-title">Prit_Italiya_Resume.pdf</h3>
+        <div class="lightbox-actions">
+          <a href="./assets/Prit_Italiya_Resume.pdf" target="_blank" rel="noopener" class="inline-link">Open Tab ↗</a>
+          <a href="./assets/Prit_Italiya_Resume.pdf" download="Prit_Italiya_Resume.pdf" class="inline-link">Download ↓</a>
+          <button type="button" data-close-lightbox="resume-lightbox" style="color: var(--vermilion);">Close [ESC]</button>
         </div>
       </div>
-      <div class="modal-body" style="padding: 16px;">
-        <iframe id="resume-pdf-frame" class="pdf-frame" title="Prit Italiya Resume PDF"></iframe>
+      <div class="lightbox-body">
+        <iframe id="resume-iframe" class="lightbox-pdf" title="Prit Italiya Resume PDF"></iframe>
       </div>
     </div>
   </div>
 
-  <!-- Naos Internship Letter Modal -->
-  <div class="backdrop" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-modal-title">
-    <div class="modal-panel" style="max-width: 780px;">
-      <div class="modal-header">
-        <div>
-          <h3 id="letter-modal-title" style="margin: 0; font-family: var(--font-display); font-size: 1.05rem;">Naos Blockchain Inc. — Internship &amp; Reference Letter</h3>
-          <div style="font-size: 0.76rem; color: var(--ink-muted);">Signed by Renato Carregha, CEO &amp; Founder · naos.xyz · Nov 2024 – Mar 2025</div>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <a href="./assets/Naos_Internship_Letter.pdf" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Open PDF ↗</a>
-          <a href="./assets/Naos_Internship_Letter.pdf" download="Prit_Italiya_Naos_Internship_Letter.pdf" class="btn btn-primary btn-sm">Download ↓</a>
-          <button type="button" class="modal-close" data-close-modal="letter-modal" aria-label="Close internship letter preview">✕</button>
+  <!-- Naos Internship Letter Lightbox -->
+  <div class="lightbox" id="letter-lightbox" role="dialog" aria-modal="true" aria-labelledby="letter-lb-title">
+    <div class="lightbox-sheet">
+      <div class="lightbox-bar">
+        <h3 id="letter-lb-title" class="lightbox-title">Naos Blockchain Inc. · Internship &amp; Reference Letter</h3>
+        <div class="lightbox-actions">
+          <a href="./assets/Naos_Internship_Letter.pdf" target="_blank" rel="noopener" class="inline-link">Open PDF ↗</a>
+          <a href="./assets/Naos_Internship_Letter.pdf" download="Prit_Italiya_Naos_Internship_Letter.pdf" class="inline-link">Download PDF ↓</a>
+          <button type="button" data-close-lightbox="letter-lightbox" style="color: var(--vermilion);">Close [ESC]</button>
         </div>
       </div>
-      <div class="modal-body" style="padding: 16px; display:flex; justify-content:center; background: var(--bg-elevated);">
-        <img src="./assets/Naos_Internship_Letter.jpg" alt="Naos Blockchain Inc. signed internship completion and reference letter for Prit Italiya" class="letter-preview-img" loading="lazy" />
+      <div class="lightbox-body">
+        <img src="./assets/Naos_Internship_Letter.jpg" alt="Signed Naos Blockchain Inc. internship completion letter from CEO Renato Carregha" class="lightbox-img" loading="lazy" />
       </div>
     </div>
   </div>
-
-  <!-- Command Palette Modal (⌘K) -->
-  <div class="backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick Command Palette">
-    <div class="modal-panel cmd-panel">
-      <div class="cmd-input-row">
-        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" style="color: var(--ink-muted);" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z" />
-        </svg>
-        <input type="text" id="cmd-input" class="cmd-input" placeholder="Jump to section, project, resume, or toggle theme..." autocomplete="off" />
-        <span class="kbd">ESC</span>
-      </div>
-      <div class="cmd-list" id="cmd-list"></div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./app.js" defer></script>
 </body>
