@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prit Italiya | Software Developer</title>
+  <title>Prit Italiya | AI Agents &amp; Software Developer</title>
   <meta name="description" content="Prit Italiya. Computer Science Honours (Co-op) student at the University of Manitoba. Building AI agents, AWS backends, and autonomous tractor software across two co-op terms at PTx Trimble and a data engineering internship at Naos." />
   <meta name="author" content="Prit Italiya" />
   <link rel="canonical" href="https://prititaliya.me/" />
@@ -11,7 +11,7 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://prititaliya.me/" />
-  <meta property="og:title" content="Prit Italiya | Software Developer" />
+  <meta property="og:title" content="Prit Italiya | AI Agents &amp; Software Developer" />
   <meta property="og:description" content="I build AI agents that actually do the work, not chatbots that apologize. CS Honours (Co-op) at the University of Manitoba." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,13 +40,13 @@
       <div class="spine-needle" id="spine-needle" aria-hidden="true"></div>
       <a href="#top" class="spine-label is-active" data-spine="top">Intro</a>
       <a href="#work" class="spine-label" data-spine="work">Work</a>
-      <a href="#projects" class="spine-label" data-spine="projects">Projects</a>
-      <a href="#dossier" class="spine-label" data-spine="dossier">Index</a>
+      <a href="#projects" class="spine-label" data-spine="projects">Systems</a>
+      <a href="#stack" class="spine-label" data-spine="stack">Stack</a>
       <a href="#contact" class="spine-label" data-spine="contact">Contact</a>
     </div>
 
-    <button type="button" class="spine-plate-btn" id="plate-toggle-spine" title="Switch Paper / Darkroom plate">
-      <span id="plate-toggle-label">Darkroom</span>
+    <button type="button" class="spine-plate-btn" data-toggle-plate title="Switch Paper / Darkroom plate">
+      <span data-plate-label>Darkroom</span>
     </button>
   </aside>
 
@@ -65,9 +65,16 @@
 
       <nav class="tb-nav" aria-label="Primary">
         <a href="#work" data-nav="work">Work</a>
-        <a href="#projects" data-nav="projects">Projects</a>
-        <a href="#dossier" data-nav="dossier" class="tb-hide-xs">Background</a>
+        <a href="#projects" data-nav="projects">Systems</a>
+        <a href="#stack" data-nav="stack" class="tb-hide-xs">Stack</a>
         <a href="#contact" data-nav="contact" class="tb-hide-xs">Contact</a>
+        <button type="button" class="tb-cmd-btn tb-hide-sm" data-open-cmd aria-label="Open quick command palette" title="Quick jump and actions (Cmd/Ctrl + K)">
+          <span>⌘K</span>
+        </button>
+        <button type="button" class="tb-plate-btn" data-toggle-plate title="Switch Paper / Darkroom plate" aria-label="Switch Paper or Darkroom theme">
+          <span aria-hidden="true">◐</span>
+          <span class="tb-plate-text" data-plate-label>Darkroom</span>
+        </button>
         <button type="button" class="tb-resume-link" data-open-lightbox="resume-lightbox">Resume ↗</button>
       </nav>
     </div>
@@ -79,9 +86,12 @@
       <div class="masthead-grid">
         <div class="masthead-left">
           <div class="edition-line">
+            <span class="flag-live">
+              <span class="live-dot" aria-hidden="true"></span>
+              Looking for Summer 2027 Co-op &amp; New Grad
+            </span>
             <span>Winnipeg, Manitoba</span>
             <span>University of Manitoba · CS Honours (Co-op)</span>
-            <span class="flag">Looking for Summer 2027 Co-op &amp; New Grad</span>
           </div>
 
           <h1 class="display-headline">
@@ -90,15 +100,15 @@
 
           <div class="masthead-subgrid">
             <p class="intro-prose">
-              Hi, I'm <strong>Prit Italiya</strong>. I'm studying Computer Science Honours with a minor in Statistics at the University of Manitoba.
-              I spent two co-op terms at <strong>PTx Trimble</strong> working on their OutRun autonomous tractor platform, where I built an AI fault-diagnostic agent on Amazon Bedrock, a resumable S3 uploader for ROS bags, and a C# Lambda pipeline for telemetry streaming.
-              Before that, I interned in data engineering at <strong>Naos</strong>, setting up BigQuery pipelines and dashboards for the founders.
+              Hi, I'm <strong>Prit Italiya</strong>. I build production AI agents, cloud telemetry pipelines, and real-time voice systems.
+              Across two co-op terms at <strong>PTx Trimble</strong>, I built a graph-based fault-diagnostic agent on Amazon Bedrock, cut diagnostic run cost by ~99% using OpenTelemetry, isolated agent traffic onto read replicas, and shipped a C# Lambda pipeline for OutRun autonomous tractors.
+              Earlier, I interned in data engineering at <strong>Naos</strong> building BigQuery pipelines and dashboards while studying CS Honours (minor in Statistics) at the University of Manitoba.
             </p>
 
             <ul class="spec-ledger" aria-label="Quick details">
               <li>
-                <span class="spec-key">Based</span>
-                <span class="spec-val">Winnipeg, MB</span>
+                <span class="spec-key">Focus</span>
+                <span class="spec-val">AI Agents &amp; Cloud</span>
               </li>
               <li>
                 <span class="spec-key">Degree</span>
@@ -126,6 +136,10 @@
               <span>View Resume PDF</span>
               <span aria-hidden="true">↗</span>
             </button>
+            <a href="#projects" class="action-secondary" data-jump-trace>
+              <span>Inspect Agent Graphs</span>
+              <span aria-hidden="true">↓</span>
+            </a>
             <a href="https://github.com/prititaliya" target="_blank" rel="noopener" class="action-plain">GitHub ↗</a>
             <a href="https://www.linkedin.com/in/prititaliya" target="_blank" rel="noopener" class="action-plain">LinkedIn ↗</a>
             <button type="button" class="action-plain" data-open-lightbox="letter-lightbox">Naos Reference Letter ↗</button>
@@ -142,13 +156,37 @@
           </figcaption>
         </figure>
       </div>
+
+      <!-- High-Signal Engineering Proof Strip -->
+      <div class="proof-strip" aria-label="Selected production metrics">
+        <div class="proof-cell">
+          <div class="proof-figure is-accent">~99%</div>
+          <div class="proof-label">Bedrock Agent Cost Cut</div>
+          <div class="proof-sub">$50-$80 down to $0.50-$0.80 per run via OTel</div>
+        </div>
+        <div class="proof-cell">
+          <div class="proof-figure">0%</div>
+          <div class="proof-label">Primary DB Impact</div>
+          <div class="proof-sub">AgentCore isolated on read-only replica</div>
+        </div>
+        <div class="proof-cell">
+          <div class="proof-figure">4</div>
+          <div class="proof-label">Shipped Agent &amp; App Systems</div>
+          <div class="proof-sub">Diagnostic graph, PR reviewer, voice RAG, live ASR</div>
+        </div>
+        <div class="proof-cell">
+          <div class="proof-figure">50 GB</div>
+          <div class="proof-label">Streamed in 15 min</div>
+          <div class="proof-sub">C# Lambda ROS bag stream from S3 to Foxglove</div>
+        </div>
+      </div>
     </section>
 
     <!-- WORK EXPERIENCE -->
     <section class="band" id="work">
       <div class="band-head">
         <h2 class="band-title">Work Experience</h2>
-        <span class="band-meta">2024 to 2026 · Robotics &amp; Fintech</span>
+        <span class="band-meta">2024 to 2026 · AI Agents, Cloud &amp; Robotics</span>
       </div>
 
       <div class="chronicle">
@@ -164,7 +202,7 @@
             <h3 class="chron-company">
               <a href="https://ptxtrimble.com" target="_blank" rel="noopener">PTx Trimble ↗</a>
             </h3>
-            <p class="chron-role">Software Developer Co-op · OutRun Autonomous Tractor Platform</p>
+            <p class="chron-role">Software Developer Co-op · AI Diagnostics &amp; OutRun Platform</p>
 
             <ul class="chron-points">
               <li>Built a graph-based AI diagnostic agent with the Strands Agents SDK (TypeScript harness and Python workflow) on Amazon Bedrock to trace the root cause and severity of OutRun autonomous tractor faults.</li>
@@ -179,11 +217,11 @@
             </div>
           </div>
 
-          <!-- Open Margin Note: Interactive Cost Comparison -->
-          <aside class="margin-plate" aria-label="Bedrock diagnostic cost before and after OpenTelemetry tuning">
+          <!-- Open Margin Note: Interactive OTel Span Waterfall & Cost Trace -->
+          <aside class="margin-plate" aria-label="Bedrock diagnostic OpenTelemetry cost trace before and after tuning">
             <div class="margin-plate-head">
-              <span>OTel Cost Comparison</span>
-              <span>Bedrock</span>
+              <span>OTel Span Trace</span>
+              <span>Bedrock AgentCore</span>
             </div>
 
             <div class="trace-switch no-print" role="group" aria-label="Compare before and after observability tuning">
@@ -191,26 +229,50 @@
               <button type="button" class="is-active" data-trace-mode="after">After Tuning</button>
             </div>
 
-            <div id="trace-cost-figure" class="trace-cost-figure is-saved">$0.50-$0.80</div>
-            <div id="trace-cost-sub" class="trace-cost-sub">per diagnostic event (~99% reduction)</div>
+            <div class="trace-figure-row">
+              <div id="trace-cost-figure" class="trace-cost-figure is-saved">$0.50-$0.80</div>
+              <span id="trace-status-badge" class="trace-badge is-saved">~99% SAVED</span>
+            </div>
+            <div id="trace-cost-sub" class="trace-cost-sub">per diagnostic run (cached + summarized)</div>
 
-            <div class="trace-bars">
-              <div class="trace-bar-row">
-                <div style="display:flex; justify-content:space-between;">
-                  <span>Token Load</span>
-                  <span id="trace-token-label">Cached + Summarized</span>
+            <div class="otel-waterfall" aria-label="OpenTelemetry span breakdown">
+              <div class="otel-span">
+                <div class="otel-span-meta">
+                  <span class="otel-span-name">context.history</span>
+                  <span id="span-ctx-val" class="otel-span-val">Summarized</span>
                 </div>
-                <div class="trace-bar-track">
-                  <div id="trace-token-bar" class="trace-bar-fill is-accent" style="width: 6%;"></div>
+                <div class="otel-bar-track">
+                  <div id="span-ctx-bar" class="otel-bar-fill is-accent" style="left: 0%; width: 10%;"></div>
                 </div>
               </div>
-              <div class="trace-bar-row">
-                <div style="display:flex; justify-content:space-between;">
-                  <span>Primary DB Load</span>
-                  <span id="trace-db-label">0% (Read Replica)</span>
+
+              <div class="otel-span">
+                <div class="otel-span-meta">
+                  <span class="otel-span-name">bedrock.graph</span>
+                  <span id="span-llm-val" class="otel-span-val">Cache Hit</span>
                 </div>
-                <div class="trace-bar-track">
-                  <div id="trace-db-bar" class="trace-bar-fill is-accent" style="width: 3%;"></div>
+                <div class="otel-bar-track">
+                  <div id="span-llm-bar" class="otel-bar-fill is-accent" style="left: 10%; width: 16%;"></div>
+                </div>
+              </div>
+
+              <div class="otel-span">
+                <div class="otel-span-meta">
+                  <span class="otel-span-name">repo.sha_match</span>
+                  <span id="span-repo-val" class="otel-span-val">Exact Build</span>
+                </div>
+                <div class="otel-bar-track">
+                  <div id="span-repo-bar" class="otel-bar-fill is-blue" style="left: 26%; width: 18%;"></div>
+                </div>
+              </div>
+
+              <div class="otel-span">
+                <div class="otel-span-meta">
+                  <span class="otel-span-name">replica.query</span>
+                  <span id="span-db-val" class="otel-span-val">0% Primary DB</span>
+                </div>
+                <div class="otel-bar-track">
+                  <div id="span-db-bar" class="otel-bar-fill is-ok" style="left: 44%; width: 10%;"></div>
                 </div>
               </div>
             </div>
@@ -310,37 +372,37 @@
       </div>
     </section>
 
-    <!-- SELECTED PROJECTS (4 RESUME PROJECTS) -->
+    <!-- SELECTED SYSTEMS & AGENT GRAPHS -->
     <section class="band" id="projects">
       <div class="band-head">
-        <h2 class="band-title">Selected Projects</h2>
-        <span class="band-meta">4 Projects · Pick one on the left and step through how it runs</span>
+        <h2 class="band-title">Agent Systems &amp; Projects</h2>
+        <span class="band-meta">4 Systems · Click any graph node or replay the execution trace</span>
       </div>
 
       <div class="specimen-layout">
-        <div class="specimen-index" id="specimen-index" role="tablist" aria-label="Resume Projects"></div>
+        <div class="specimen-index" id="specimen-index" role="tablist" aria-label="Selected Projects"></div>
         <div class="specimen-sheet" id="specimen-sheet" role="tabpanel" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- TECHNICAL INDEX & BACKGROUND -->
-    <section class="band" id="dossier">
+    <!-- TECHNICAL STACK & BACKGROUND -->
+    <section class="band" id="stack">
       <div class="band-head">
-        <h2 class="band-title">Skills &amp; Background</h2>
-        <span class="band-meta">Tools · School · Tutoring · Certifications</span>
+        <h2 class="band-title">Stack &amp; Background</h2>
+        <span class="band-meta">AI Agents · Engineering Tools · School · Certifications</span>
       </div>
 
       <ul class="index-table" aria-label="Technical skills">
+        <li class="is-featured-row">
+          <span class="index-label">AI &amp; Agents</span>
+          <span class="index-values">Strands Agents SDK, Amazon Bedrock AgentCore, AgentCore Observability, LangGraph, RAG, Vector Databases, LLM APIs (Amazon Bedrock, Anthropic, OpenAI, Gemini), Vapi, Deepgram, Speechmatics</span>
+        </li>
         <li>
           <span class="index-label">Languages</span>
           <span class="index-values">Python, TypeScript, JavaScript, C#, Java, SQL</span>
         </li>
         <li>
-          <span class="index-label">AI &amp; Agents</span>
-          <span class="index-values">Strands Agents SDK, Amazon Bedrock AgentCore, AgentCore Observability, LangGraph, RAG, Vector Databases, LLM APIs (Amazon Bedrock, Anthropic, OpenAI, Gemini), Vapi, Deepgram, Speechmatics</span>
-        </li>
-        <li>
-          <span class="index-label">Backend &amp; Web</span>
+          <span class="index-label">Backend &amp; Real-Time</span>
           <span class="index-values">FastAPI, .NET, Node.js, React, Vue.js, WebSockets, WebRTC, LiveKit, REST APIs, GitHub Webhooks, Android</span>
         </li>
         <li>
@@ -437,7 +499,7 @@
       <div class="colophon-grid">
         <div>
           <h2 class="colophon-headline">
-            Looking for Summer 2027 Co-op and New Grad developer roles.
+            Looking for Summer 2027 Co-op and New Grad AI &amp; software engineering roles.
           </h2>
           <button type="button" class="colophon-email" data-copy-email>italiypb@myumanitoba.ca</button>
         </div>
@@ -467,9 +529,12 @@
 
     <footer class="site-foot">
       <span>Prit Italiya · Winnipeg, Manitoba · <span id="foot-year">2026</span></span>
-      <button type="button" id="plate-toggle-footer" class="no-print" style="text-transform: uppercase; letter-spacing: 0.08em;">
-        Switch Plate: <span id="plate-footer-label">Darkroom</span>
-      </button>
+      <div class="site-foot-actions no-print">
+        <button type="button" data-open-cmd class="site-foot-btn">Quick Actions [⌘K]</button>
+        <button type="button" data-toggle-plate class="site-foot-btn">
+          Switch Plate: <span data-plate-label>Darkroom</span>
+        </button>
+      </div>
     </footer>
   </main>
 
@@ -506,6 +571,25 @@
       </div>
     </div>
   </div>
+
+  <!-- Quick Command Palette (Cmd/Ctrl + K) -->
+  <div class="cmd-modal" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick command palette">
+    <div class="cmd-sheet">
+      <div class="cmd-head">
+        <span class="cmd-prompt" aria-hidden="true">&gt;_</span>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to system, replay trace, copy email..." autocomplete="off" spellcheck="false" />
+        <button type="button" class="cmd-esc" data-close-cmd>ESC</button>
+      </div>
+      <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Available actions"></div>
+      <div class="cmd-foot">
+        <span>↑↓ Navigate · Enter Run · Esc Close</span>
+        <span>prititaliya.me</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./app.js" defer></script>
 </body>
